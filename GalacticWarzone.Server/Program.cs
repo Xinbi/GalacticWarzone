@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using GalacticWarzone;
 using GalacticWarzone.Contracts;
 using GalacticWarzone.Core;
@@ -27,6 +30,7 @@ var galaxy = GalaxyGenerator.LoadOrGenerate(GalaxyFile, 2000);
 
 var sectorsByNum = galaxy.Sectors.ToDictionary(s => s.SectorNumber);
 var players = PlayerStorage.Load(PlayersFile);
+var defaultLoadout = new[] { "Pulse Laser", "Deflector Shield" };
 // --- Versioned route group for v1 ---
 var api = app.MapGroup("/api/v1");
 
@@ -44,8 +48,23 @@ app.MapPost("/api/v1/player/login", (LoginReq req) =>
     if (string.IsNullOrWhiteSpace(req.Name)) return Results.BadRequest("Name required.");
     if (!players.TryGetValue(req.Name, out var p))
     {
-        p = new Player { Name = req.Name.Trim(), Sector = 1 };
+        p = new Player
+        {
+            Name = req.Name.Trim(),
+            Sector = 1,
+            Credits = 1000,
+            LastSeenUtc = DateTime.UtcNow,
+            ShipLoadout = new List<string>(defaultLoadout)
+        };
         players[p.Name] = p;
+    }
+    else
+    {
+        p.LastSeenUtc = DateTime.UtcNow;
+        if (p.ShipLoadout.Count == 0)
+        {
+            p.ShipLoadout.AddRange(defaultLoadout);
+        }
     }
     PlayerStorage.Save(PlayersFile, players);
     return Results.Ok(new GalacticWarzone.Server.PlayerView(p, sectorsByNum[p.Sector].Links.Values.OrderBy(x => x).ToArray()));
@@ -64,8 +83,16 @@ app.MapPost("/api/v1/player/{name}/move", (string name, MoveReq req) =>
     if (!cur.Links.Values.Contains(req.To))
         return Results.BadRequest(new { error = $"Sector #{req.To} is not linked from #{p.Sector}." });
     p.Sector = req.To;
+    p.LastSeenUtc = DateTime.UtcNow;
     PlayerStorage.Save(PlayersFile, players);
     return Results.Ok(new GalacticWarzone.Server.PlayerView(p, sectorsByNum[p.Sector].Links.Values.OrderBy(x => x).ToArray()));
+});
+
+app.MapGet("/api/v1/player/{name}/status", (string name) =>
+{
+    if (!players.TryGetValue(name, out var p)) return Results.NotFound();
+    var links = sectorsByNum[p.Sector].Links.Values.OrderBy(x => x).ToArray();
+    return Results.Ok(new GalacticWarzone.Server.PlayerStatusView(p, links));
 });
 
 // GET /api/v1/player/{name}/scan
@@ -113,9 +140,17 @@ namespace GalacticWarzone.Server
 
     record MoveReq(int To);
 
-    record PlayerView(string Name, int Sector, int[] Links)
+    record PlayerView(string Name, int Sector, int[] Links, int Credits, DateTime LastSeenUtc)
     {
-        public PlayerView(Player p, int[] links) : this(p.Name, p.Sector, links)
+        public PlayerView(Player p, int[] links) : this(p.Name, p.Sector, links, p.Credits, p.LastSeenUtc)
+        {
+        }
+    }
+
+    record PlayerStatusView(string Name, int Sector, int[] Links, int Credits, DateTime LastSeenUtc, string[] ShipLoadout)
+    {
+        public PlayerStatusView(Player p, int[] links)
+            : this(p.Name, p.Sector, links, p.Credits, p.LastSeenUtc, p.ShipLoadout.ToArray())
         {
         }
     }
