@@ -1,0 +1,7 @@
+{
+  "Id": "utility.shield.mki",
+  "Name": "Deflector Shield Mk I",
+  "Type": "Defense",
+  "PowerUse": 4,
+  "Tier": 1
+}

@@ -1,0 +1,8 @@
+{
+  "Id": "weapon.pulse.mk2",
+  "Name": "Pulse Laser Mk II",
+  "Type": "Weapon",
+  "RequiredSize": "Medium",
+  "PowerUse": 5,
+  "Tier": 2
+}

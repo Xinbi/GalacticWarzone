@@ -1,0 +1,9 @@
+{
+  "Id": "internal.cargopod.c1",
+  "Name": "Cargo Pod C1",
+  "Type": "Internal",
+  "RequiredClass": "C1",
+  "CargoBonus": 10,
+  "PowerUse": 0,
+  "Tier": 1
+}

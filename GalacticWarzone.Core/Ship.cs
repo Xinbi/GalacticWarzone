@@ -1,4 +1,5 @@
 using GalacticWarzone.Contracts;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
@@ -7,8 +8,8 @@ namespace GalacticWarzone.Core;
 
 public sealed class Ship
 {
-    public string ClassName { get; set; } = "Sidewinder Mk I";
-    public Reactor Reactor { get; set; } = Reactor.Core_Mk1();
+    public string ClassName { get; set; } = string.Empty;
+    public Reactor Reactor { get; set; } = new();
     public List<Module> Hardpoints { get; set; } = new();
     public List<Module> Utilities { get; set; } = new();
     public List<Module> Internals { get; set; } = new();
@@ -19,20 +20,17 @@ public sealed class Ship
     public int CargoUsed { get; set; } = 0;
     public int PowerUsed { get; set; } = 0;
     public int PowerCap { get; set; } = 0;
+    public Dictionary<string, string?> InstalledIds { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    public string? ReactorId { get; set; }
+        = null;
 }
 
 public sealed class Reactor
 {
-    public string Name { get; set; } = "Power Core Mk I";
+    public string Id { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
     public int Class { get; set; } = 1;
-    public int Output { get; set; } = 12;
-
-    public static Reactor Core_Mk1() => new()
-    {
-        Name = "Power Core Mk I",
-        Class = 1,
-        Output = 12
-    };
+    public int Output { get; set; } = 0;
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
@@ -61,6 +59,7 @@ public enum InternalClass
 
 public sealed class Module
 {
+    public string Id { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
     public ModuleType Type { get; set; }
         = ModuleType.Utility;
@@ -72,91 +71,7 @@ public sealed class Module
     public int CargoBonus { get; set; } = 0;
     public int Tier { get; set; } = 1;
 
-    public bool IsInstalled => !string.IsNullOrWhiteSpace(Name);
-}
-
-public static class ModuleCatalog
-{
-    public static Module PulseLaserMk1() => new()
-    {
-        Name = "Pulse Laser Mk I",
-        Type = ModuleType.Weapon,
-        HardpointSize = SlotSize.Small,
-        PowerUse = 3
-    };
-
-    public static Module DeflectorShieldMk1() => new()
-    {
-        Name = "Deflector Shield Mk I",
-        Type = ModuleType.Defense,
-        PowerUse = 4
-    };
-
-    public static Module CargoPodC1() => new()
-    {
-        Name = "Cargo Pod C1",
-        Type = ModuleType.Internal,
-        InternalClass = InternalClass.C1,
-        CargoBonus = 10,
-        PowerUse = 0
-    };
-
-    public static Module EmptyHardpoint(SlotSize size) => new()
-    {
-        Name = string.Empty,
-        Type = ModuleType.Weapon,
-        HardpointSize = size,
-        PowerUse = 0,
-        Tier = 0
-    };
-
-    public static Module EmptyUtility() => new()
-    {
-        Name = string.Empty,
-        Type = ModuleType.Utility,
-        PowerUse = 0,
-        Tier = 0
-    };
-
-    public static Module EmptyInternal(InternalClass internalClass) => new()
-    {
-        Name = string.Empty,
-        Type = ModuleType.Internal,
-        InternalClass = internalClass,
-        CargoBonus = 0,
-        PowerUse = 0,
-        Tier = 0
-    };
-}
-
-public static class ShipFactory
-{
-    public static Ship NewSidewinderMk1()
-    {
-        var ship = new Ship
-        {
-            ClassName = "Sidewinder Mk I",
-            Reactor = Reactor.Core_Mk1(),
-            CargoCapacity = 0,
-            CargoUsed = 0
-        };
-
-        ship.Hardpoints.Add(ModuleCatalog.PulseLaserMk1());
-        ship.Hardpoints.Add(ModuleCatalog.EmptyHardpoint(SlotSize.Small));
-
-        ship.Utilities.Add(ModuleCatalog.DeflectorShieldMk1());
-        ship.Utilities.Add(ModuleCatalog.EmptyUtility());
-
-        ship.Internals.Add(ModuleCatalog.CargoPodC1());
-        ship.Internals.Add(ModuleCatalog.EmptyInternal(InternalClass.C1));
-        ship.Internals.Add(ModuleCatalog.EmptyInternal(InternalClass.C1));
-        ship.Internals.Add(ModuleCatalog.EmptyInternal(InternalClass.C1));
-        ship.Internals.Add(ModuleCatalog.EmptyInternal(InternalClass.C2));
-        ship.Internals.Add(ModuleCatalog.EmptyInternal(InternalClass.C2));
-
-        ShipMetrics.UpdateDerivedProperties(ship);
-        return ship;
-    }
+    public bool IsInstalled => !string.IsNullOrWhiteSpace(Id);
 }
 
 public static class ShipMetrics
