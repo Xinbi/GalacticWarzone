@@ -30,9 +30,41 @@ var galaxy = GalaxyGenerator.LoadOrGenerate(GalaxyFile, 2000);
 
 var sectorsByNum = galaxy.Sectors.ToDictionary(s => s.SectorNumber);
 var players = PlayerStorage.Load(PlayersFile);
-var defaultLoadout = new[] { "Pulse Laser", "Deflector Shield" };
+
 // --- Versioned route group for v1 ---
 var api = app.MapGroup("/api/v1");
+
+PlayerView ToPlayerView(Player player)
+{
+    var links = sectorsByNum[player.Sector].Links.Values.OrderBy(x => x).ToArray();
+    EnsureShip(player);
+    var summary = ShipMetrics.CreateSummary(player.Ship);
+    return new PlayerView(player.Name, player.Sector, links, player.Credits, player.LastSeenUtc, summary);
+}
+
+PlayerStatusView ToPlayerStatusView(Player player)
+{
+    var links = sectorsByNum[player.Sector].Links.Values.OrderBy(x => x).ToArray();
+    EnsureShip(player);
+    var summary = ShipMetrics.CreateSummary(player.Ship);
+    var loadout = ShipMetrics.GetInstalledModuleNames(player.Ship);
+    return new PlayerStatusView(player.Name, player.Sector, links, player.Credits, player.LastSeenUtc, loadout, summary);
+}
+
+void EnsureShip(Player player)
+{
+    if (player.Ship is null)
+    {
+        player.Ship = ShipFactory.NewSidewinderMk1();
+    }
+
+    player.Ship.Reactor ??= Reactor.Core_Mk1();
+    player.Ship.Hardpoints ??= new List<Module>();
+    player.Ship.Utilities ??= new List<Module>();
+    player.Ship.Internals ??= new List<Module>();
+
+    ShipMetrics.UpdateDerivedProperties(player.Ship);
+}
 
 // ---------- Minimal API ----------
 app.MapGet("/api/v1/galaxy", () => new { sectors = galaxy.Sectors.Count, seed = galaxy.Seed });
@@ -54,26 +86,23 @@ app.MapPost("/api/v1/player/login", (LoginReq req) =>
             Sector = 1,
             Credits = 1000,
             LastSeenUtc = DateTime.UtcNow,
-            ShipLoadout = new List<string>(defaultLoadout)
+            Ship = ShipFactory.NewSidewinderMk1()
         };
         players[p.Name] = p;
     }
     else
     {
         p.LastSeenUtc = DateTime.UtcNow;
-        if (p.ShipLoadout.Count == 0)
-        {
-            p.ShipLoadout.AddRange(defaultLoadout);
-        }
+        EnsureShip(p);
     }
     PlayerStorage.Save(PlayersFile, players);
-    return Results.Ok(new GalacticWarzone.Server.PlayerView(p, sectorsByNum[p.Sector].Links.Values.OrderBy(x => x).ToArray()));
+    return Results.Ok(ToPlayerView(p));
 });
 
 app.MapGet("/api/v1/player/{name}", (string name) =>
 {
     if (!players.TryGetValue(name, out var p)) return Results.NotFound();
-    return Results.Ok(new GalacticWarzone.Server.PlayerView(p, sectorsByNum[p.Sector].Links.Values.OrderBy(x => x).ToArray()));
+    return Results.Ok(ToPlayerView(p));
 });
 
 app.MapPost("/api/v1/player/{name}/move", (string name, MoveReq req) =>
@@ -85,14 +114,13 @@ app.MapPost("/api/v1/player/{name}/move", (string name, MoveReq req) =>
     p.Sector = req.To;
     p.LastSeenUtc = DateTime.UtcNow;
     PlayerStorage.Save(PlayersFile, players);
-    return Results.Ok(new GalacticWarzone.Server.PlayerView(p, sectorsByNum[p.Sector].Links.Values.OrderBy(x => x).ToArray()));
+    return Results.Ok(ToPlayerView(p));
 });
 
 app.MapGet("/api/v1/player/{name}/status", (string name) =>
 {
     if (!players.TryGetValue(name, out var p)) return Results.NotFound();
-    var links = sectorsByNum[p.Sector].Links.Values.OrderBy(x => x).ToArray();
-    return Results.Ok(new GalacticWarzone.Server.PlayerStatusView(p, links));
+    return Results.Ok(ToPlayerStatusView(p));
 });
 
 // GET /api/v1/player/{name}/scan
@@ -139,19 +167,4 @@ namespace GalacticWarzone.Server
     record LoginReq(string Name);
 
     record MoveReq(int To);
-
-    record PlayerView(string Name, int Sector, int[] Links, int Credits, DateTime LastSeenUtc)
-    {
-        public PlayerView(Player p, int[] links) : this(p.Name, p.Sector, links, p.Credits, p.LastSeenUtc)
-        {
-        }
-    }
-
-    record PlayerStatusView(string Name, int Sector, int[] Links, int Credits, DateTime LastSeenUtc, string[] ShipLoadout)
-    {
-        public PlayerStatusView(Player p, int[] links)
-            : this(p.Name, p.Sector, links, p.Credits, p.LastSeenUtc, p.ShipLoadout.ToArray())
-        {
-        }
-    }
 }

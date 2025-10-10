@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Json;
+using System.Net.Http.Json;
 using GalacticWarzone.Contracts;
 
 namespace GalacticWarzone.Client.Commands;
@@ -44,6 +44,16 @@ public sealed class StatusCommand : IClientCommand
                 Console.WriteLine($"  - {item}");
             }
         }
+
+        if (status.Ship is not null)
+        {
+            Console.WriteLine("Ship summary:");
+            Console.WriteLine($"  Class: {status.Ship.ClassName}");
+            Console.WriteLine($"  Power: {status.Ship.PowerUsed}/{status.Ship.PowerCap}");
+            Console.WriteLine($"  Cargo: {status.Ship.CargoUsed}/{status.Ship.CargoCapacity}");
+            Console.WriteLine($"  Slots: {status.Ship.Hardpoints} hardpoints, {status.Ship.Utilities} utilities, {status.Ship.InternalsC1}×C1, {status.Ship.InternalsC2}×C2");
+        }
+
         Console.WriteLine();
         return true;
     }
