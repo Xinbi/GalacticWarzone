@@ -1,0 +1,21 @@
+{
+  "ClassName": "Sidewinder Mk I",
+  "Reactor": { "Name": "Power Core Mk I", "Class": 1, "Output": 12 },
+  "CargoCapacity": 0,
+  "Hardpoints": [
+    { "Name": "Pulse Laser Mk I", "Type": "Weapon", "HardpointSize": "Small", "PowerUse": 3 },
+    { "Name": "", "Type": "Weapon", "HardpointSize": "Small" }
+  ],
+  "Utilities": [
+    { "Name": "Deflector Shield Mk I", "Type": "Defense", "PowerUse": 4 },
+    { "Name": "", "Type": "Utility" }
+  ],
+  "Internals": [
+    { "Name": "Cargo Pod C1", "Type": "Internal", "InternalClass": "C1", "CargoBonus": 10 },
+    { "Name": "", "Type": "Internal", "InternalClass": "C1" },
+    { "Name": "", "Type": "Internal", "InternalClass": "C1" },
+    { "Name": "", "Type": "Internal", "InternalClass": "C1" },
+    { "Name": "", "Type": "Internal", "InternalClass": "C2" },
+    { "Name": "", "Type": "Internal", "InternalClass": "C2" }
+  ]
+}

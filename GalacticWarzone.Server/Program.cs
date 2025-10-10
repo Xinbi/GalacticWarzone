@@ -5,6 +5,7 @@ using GalacticWarzone;
 using GalacticWarzone.Contracts;
 using GalacticWarzone.Core;
 using GalacticWarzone.Server;
+using GalacticWarzone.Core.Templates;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls("http://localhost:5080");
@@ -15,6 +16,7 @@ builder.Services.AddSwaggerGen(o =>
 });
 
 var app = builder.Build();
+ShipTemplateLoader.LoadAll();
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
@@ -55,10 +57,10 @@ void EnsureShip(Player player)
 {
     if (player.Ship is null)
     {
-        player.Ship = ShipFactory.NewSidewinderMk1();
+        player.Ship = ShipBuilder.Create("Sidewinder Mk I");
     }
 
-    player.Ship.Reactor ??= Reactor.Core_Mk1();
+    player.Ship.Reactor ??= new Reactor();
     player.Ship.Hardpoints ??= new List<Module>();
     player.Ship.Utilities ??= new List<Module>();
     player.Ship.Internals ??= new List<Module>();
@@ -86,7 +88,7 @@ app.MapPost("/api/v1/player/login", (LoginReq req) =>
             Sector = 1,
             Credits = 1000,
             LastSeenUtc = DateTime.UtcNow,
-            Ship = ShipFactory.NewSidewinderMk1()
+            Ship = ShipBuilder.Create("Sidewinder Mk I")
         };
         players[p.Name] = p;
     }

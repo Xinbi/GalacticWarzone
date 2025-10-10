@@ -11,4 +11,11 @@
     <ProjectReference Include="..\GalacticWarzone.Contracts\GalacticWarzone.Contracts.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="..\GameData\Ships\**\*.ship.json">
+      <Link>GameData\Ships\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>

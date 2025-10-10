@@ -1,0 +1,16 @@
+{
+  "ClassName": "Courier Mk I",
+  "Reactor": { "Name": "Power Core Mk II", "Class": 2, "Output": 20 },
+  "CargoCapacity": 5,
+  "Hardpoints": [
+    { "Name": "Pulse Laser Mk I", "Type": "Weapon", "HardpointSize": "Small", "PowerUse": 3 }
+  ],
+  "Utilities": [
+    { "Name": "Deflector Shield Mk II", "Type": "Defense", "PowerUse": 6 },
+    { "Name": "Afterburner Mk I", "Type": "Utility", "PowerUse": 3 }
+  ],
+  "Internals": [
+    { "Name": "Cargo Pod C2", "Type": "Internal", "InternalClass": "C2", "CargoBonus": 15 },
+    { "Name": "", "Type": "Internal", "InternalClass": "C2" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "ClassName": "Freighter Mk I",
+  "Reactor": { "Name": "Power Core Mk III", "Class": 3, "Output": 30 },
+  "CargoCapacity": 20,
+  "Hardpoints": [
+    { "Name": "Pulse Laser Mk I", "Type": "Weapon", "HardpointSize": "Medium", "PowerUse": 3 },
+    { "Name": "Pulse Laser Mk I", "Type": "Weapon", "HardpointSize": "Medium", "PowerUse": 3 }
+  ],
+  "Utilities": [
+    { "Name": "Deflector Shield Mk II", "Type": "Defense", "PowerUse": 5 }
+  ],
+  "Internals": [
+    { "Name": "Cargo Pod C2", "Type": "Internal", "InternalClass": "C2", "CargoBonus": 20 },
+    { "Name": "Cargo Pod C2", "Type": "Internal", "InternalClass": "C2", "CargoBonus": 20 }
+  ]
+}

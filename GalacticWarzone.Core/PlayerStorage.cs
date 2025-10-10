@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using GalacticWarzone.Core.Templates;
 
 namespace GalacticWarzone.Core;
 
@@ -32,7 +33,7 @@ public static class PlayerStorage
 
             if (player.Ship is null)
             {
-                player.Ship = ShipFactory.NewSidewinderMk1();
+                player.Ship = ShipBuilder.Create("Sidewinder Mk I");
             }
 
             NormalizeShip(player.Ship);
@@ -47,7 +48,7 @@ public static class PlayerStorage
         {
             if (player.Ship is null)
             {
-                player.Ship = ShipFactory.NewSidewinderMk1();
+                player.Ship = ShipBuilder.Create("Sidewinder Mk I");
             }
 
             NormalizeShip(player.Ship);
@@ -59,7 +60,7 @@ public static class PlayerStorage
 
     private static void NormalizeShip(Ship ship)
     {
-        ship.Reactor ??= Reactor.Core_Mk1();
+        ship.Reactor ??= new Reactor();
         ship.Hardpoints ??= new List<Module>();
         ship.Utilities ??= new List<Module>();
         ship.Internals ??= new List<Module>();
