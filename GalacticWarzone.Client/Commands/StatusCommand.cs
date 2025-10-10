@@ -8,7 +8,7 @@ public sealed class StatusCommand : IClientCommand
 {
     public string Name => "status";
     public IEnumerable<string> Aliases => new[] { "st" };
-    public string Description => "Show your current sector and available exits.";
+    public string Description => "Show your current status, including credits and ship loadout.";
 
     public bool CanHandle(string input) =>
         input.Equals("status", StringComparison.OrdinalIgnoreCase) ||
@@ -16,20 +16,34 @@ public sealed class StatusCommand : IClientCommand
 
     public async Task<bool> ExecuteAsync(CommandContext ctx, string input)
     {
-        var resp = await ctx.Http.GetAsync($"{ctx.BaseUrl}/player/{ctx.PlayerName}");
+        var resp = await ctx.Http.GetAsync($"{ctx.BaseUrl}/player/{ctx.PlayerName}/status");
         if (!resp.IsSuccessStatusCode)
         {
             Console.WriteLine("Status failed.");
             return true;
         }
 
-        var pv = await resp.Content.ReadFromJsonAsync<PlayerView>();
-        if (pv is null) return true;
+        var status = await resp.Content.ReadFromJsonAsync<PlayerStatusView>();
+        if (status is null) return true;
 
-        Console.WriteLine($"\nCommander {pv.Name}");
-        Console.WriteLine($"You are in sector #{pv.Sector}");
+        Console.WriteLine($"\nCommander {status.Name}");
+        Console.WriteLine($"Sector #{status.Sector}");
+        Console.WriteLine($"Credits: {status.Credits}");
+        Console.WriteLine($"Last seen (UTC): {status.LastSeenUtc:u}");
         Console.WriteLine("You can move to:");
-        Console.WriteLine("  " + string.Join(", ", pv.Links));
+        Console.WriteLine("  " + string.Join(", ", status.Links));
+        Console.WriteLine("Ship loadout:");
+        if (status.ShipLoadout.Length == 0)
+        {
+            Console.WriteLine("  (No equipment installed)");
+        }
+        else
+        {
+            foreach (var item in status.ShipLoadout)
+            {
+                Console.WriteLine($"  - {item}");
+            }
+        }
         Console.WriteLine();
         return true;
     }
