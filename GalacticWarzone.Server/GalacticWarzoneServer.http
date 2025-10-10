@@ -1,0 +1,18 @@
+@base = http://localhost:5080
+
+### Test server status
+GET {{base}}/api/galaxy
+Accept: application/json
+
+### Create/login player
+POST {{base}}/api/player/login
+Content-Type: application/json
+
+{ "name": "Jason" }
+
+### Move player
+POST {{base}}/api/player/Jason/move
+Content-Type: application/json
+
+{ "to": 3 }
+
