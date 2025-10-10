@@ -1,3 +1,5 @@
-﻿namespace GalacticWarzone.Contracts;
+using System;
 
-public record PlayerView(string Name, int Sector, int[] Links);
+namespace GalacticWarzone.Contracts;
+
+public record PlayerView(string Name, int Sector, int[] Links, int Credits, DateTime LastSeenUtc);
