@@ -1,21 +1,34 @@
 {
   "ClassName": "Sidewinder Mk I",
-  "Reactor": { "Name": "Power Core Mk I", "Class": 1, "Output": 12 },
-  "CargoCapacity": 0,
+  "BaseCargoCapacity": 0,
+  "MaxReactorClass": 1,
   "Hardpoints": [
-    { "Name": "Pulse Laser Mk I", "Type": "Weapon", "HardpointSize": "Small", "PowerUse": 3 },
-    { "Name": "", "Type": "Weapon", "HardpointSize": "Small" }
+    { "SlotId": "HP-0", "MaxSize": "Small" },
+    { "SlotId": "HP-1", "MaxSize": "Small" }
   ],
   "Utilities": [
-    { "Name": "Deflector Shield Mk I", "Type": "Defense", "PowerUse": 4 },
-    { "Name": "", "Type": "Utility" }
+    { "SlotId": "UT-0" },
+    { "SlotId": "UT-1" }
   ],
   "Internals": [
-    { "Name": "Cargo Pod C1", "Type": "Internal", "InternalClass": "C1", "CargoBonus": 10 },
-    { "Name": "", "Type": "Internal", "InternalClass": "C1" },
-    { "Name": "", "Type": "Internal", "InternalClass": "C1" },
-    { "Name": "", "Type": "Internal", "InternalClass": "C1" },
-    { "Name": "", "Type": "Internal", "InternalClass": "C2" },
-    { "Name": "", "Type": "Internal", "InternalClass": "C2" }
-  ]
+    { "SlotId": "IN-0", "MaxClass": "C1" },
+    { "SlotId": "IN-1", "MaxClass": "C1" },
+    { "SlotId": "IN-2", "MaxClass": "C1" },
+    { "SlotId": "IN-3", "MaxClass": "C1" },
+    { "SlotId": "IN-4", "MaxClass": "C2" },
+    { "SlotId": "IN-5", "MaxClass": "C2" }
+  ],
+  "DefaultLoadout": {
+    "reactor": "reactor.mki",
+    "HP-0": "weapon.pulse.mki",
+    "HP-1": "",
+    "UT-0": "utility.shield.mki",
+    "UT-1": "",
+    "IN-0": "internal.cargopod.c1",
+    "IN-1": "",
+    "IN-2": "",
+    "IN-3": "",
+    "IN-4": "",
+    "IN-5": ""
+  }
 }

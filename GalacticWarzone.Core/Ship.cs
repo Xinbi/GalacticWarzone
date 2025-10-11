@@ -1,4 +1,5 @@
 using GalacticWarzone.Contracts;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Serialization;
@@ -19,13 +20,17 @@ public sealed class Ship
     public int CargoUsed { get; set; } = 0;
     public int PowerUsed { get; set; } = 0;
     public int PowerCap { get; set; } = 0;
+    public Dictionary<string, string?> InstalledIds { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+    public string? ReactorId { get; set; }
+        = null;
 }
 
 public sealed class Reactor
 {
-    public string Name { get; set; } = "Power Core Mk I";
+    public string Id { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
     public int Class { get; set; } = 1;
-    public int Output { get; set; } = 12;
+    public int Output { get; set; } = 0;
 }
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
@@ -54,6 +59,7 @@ public enum InternalClass
 
 public sealed class Module
 {
+    public string Id { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
     public ModuleType Type { get; set; }
         = ModuleType.Utility;
@@ -65,7 +71,7 @@ public sealed class Module
     public int CargoBonus { get; set; } = 0;
     public int Tier { get; set; } = 1;
 
-    public bool IsInstalled => !string.IsNullOrWhiteSpace(Name);
+    public bool IsInstalled => !string.IsNullOrWhiteSpace(Id);
 }
 
 public static class ShipMetrics

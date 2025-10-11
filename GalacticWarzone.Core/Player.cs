@@ -9,5 +9,5 @@ public sealed class Player
     public int Sector { get; set; } = 1;
     public int Credits { get; set; } = 0;
     public DateTime LastSeenUtc { get; set; } = DateTime.UtcNow;
-    public Ship Ship { get; set; } = ShipBuilder.Create("Sidewinder Mk I");
+    public Ship Ship { get; set; } = ShipAssembler.CreateHull("Sidewinder Mk I");
 }

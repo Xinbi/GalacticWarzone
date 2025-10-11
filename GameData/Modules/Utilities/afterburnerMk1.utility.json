@@ -1,0 +1,7 @@
+{
+  "Id": "utility.afterburner.mki",
+  "Name": "Afterburner Mk I",
+  "Type": "Utility",
+  "PowerUse": 2,
+  "Tier": 1
+}

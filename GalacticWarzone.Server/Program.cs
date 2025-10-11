@@ -4,6 +4,7 @@ using System.Linq;
 using GalacticWarzone;
 using GalacticWarzone.Contracts;
 using GalacticWarzone.Core;
+using GalacticWarzone.Core.Templates;
 using GalacticWarzone.Server;
 using GalacticWarzone.Core.Templates;
 
@@ -57,13 +58,12 @@ void EnsureShip(Player player)
 {
     if (player.Ship is null)
     {
-        player.Ship = ShipBuilder.Create("Sidewinder Mk I");
+        player.Ship = ShipAssembler.CreateHull("Sidewinder Mk I");
     }
-
-    player.Ship.Reactor ??= new Reactor();
-    player.Ship.Hardpoints ??= new List<Module>();
-    player.Ship.Utilities ??= new List<Module>();
-    player.Ship.Internals ??= new List<Module>();
+    else
+    {
+        player.Ship = ShipAssembler.RebuildFromInstalled(player.Ship);
+    }
 
     ShipMetrics.UpdateDerivedProperties(player.Ship);
 }
@@ -88,7 +88,7 @@ app.MapPost("/api/v1/player/login", (LoginReq req) =>
             Sector = 1,
             Credits = 1000,
             LastSeenUtc = DateTime.UtcNow,
-            Ship = ShipBuilder.Create("Sidewinder Mk I")
+            Ship = ShipAssembler.CreateHull("Sidewinder Mk I")
         };
         players[p.Name] = p;
     }

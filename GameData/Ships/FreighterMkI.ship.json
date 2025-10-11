@@ -1,16 +1,28 @@
 {
   "ClassName": "Freighter Mk I",
-  "Reactor": { "Name": "Power Core Mk III", "Class": 3, "Output": 30 },
-  "CargoCapacity": 20,
+  "BaseCargoCapacity": 50,
+  "MaxReactorClass": 2,
   "Hardpoints": [
-    { "Name": "Pulse Laser Mk I", "Type": "Weapon", "HardpointSize": "Medium", "PowerUse": 3 },
-    { "Name": "Pulse Laser Mk I", "Type": "Weapon", "HardpointSize": "Medium", "PowerUse": 3 }
+    { "SlotId": "HP-0", "MaxSize": "Medium" },
+    { "SlotId": "HP-1", "MaxSize": "Small" }
   ],
   "Utilities": [
-    { "Name": "Deflector Shield Mk II", "Type": "Defense", "PowerUse": 5 }
+    { "SlotId": "UT-0" },
+    { "SlotId": "UT-1" }
   ],
   "Internals": [
-    { "Name": "Cargo Pod C2", "Type": "Internal", "InternalClass": "C2", "CargoBonus": 20 },
-    { "Name": "Cargo Pod C2", "Type": "Internal", "InternalClass": "C2", "CargoBonus": 20 }
-  ]
+    { "SlotId": "IN-0", "MaxClass": "C1" },
+    { "SlotId": "IN-1", "MaxClass": "C2" },
+    { "SlotId": "IN-2", "MaxClass": "C2" }
+  ],
+  "DefaultLoadout": {
+    "reactor": "reactor.mk2",
+    "HP-0": "weapon.pulse.mk2",
+    "HP-1": "weapon.pulse.mki",
+    "UT-0": "utility.shield.mki",
+    "UT-1": "utility.afterburner.mki",
+    "IN-0": "internal.cargopod.c1",
+    "IN-1": "internal.cargopod.c2",
+    "IN-2": ""
+  }
 }

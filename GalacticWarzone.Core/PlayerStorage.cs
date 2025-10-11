@@ -31,12 +31,7 @@ public static class PlayerStorage
                 player.LastSeenUtc = DateTime.UtcNow;
             }
 
-            if (player.Ship is null)
-            {
-                player.Ship = ShipBuilder.Create("Sidewinder Mk I");
-            }
-
-            NormalizeShip(player.Ship);
+            player.Ship = BuildShip(player.Ship);
         }
 
         return data.ToDictionary(p => p.Name, StringComparer.OrdinalIgnoreCase);
@@ -46,25 +41,20 @@ public static class PlayerStorage
     {
         foreach (var player in players.Values)
         {
-            if (player.Ship is null)
-            {
-                player.Ship = ShipBuilder.Create("Sidewinder Mk I");
-            }
-
-            NormalizeShip(player.Ship);
+            player.Ship = BuildShip(player.Ship);
         }
 
         var list = players.Values.OrderBy(p => p.Name).ToList();
         File.WriteAllText(path, JsonSerializer.Serialize(list, SerializerOptions));
     }
 
-    private static void NormalizeShip(Ship ship)
+    private static Ship BuildShip(Ship? existing)
     {
-        ship.Reactor ??= new Reactor();
-        ship.Hardpoints ??= new List<Module>();
-        ship.Utilities ??= new List<Module>();
-        ship.Internals ??= new List<Module>();
+        if (existing is null || string.IsNullOrWhiteSpace(existing.ClassName))
+        {
+            return ShipAssembler.CreateHull("Sidewinder Mk I");
+        }
 
-        ShipMetrics.UpdateDerivedProperties(ship);
+        return ShipAssembler.RebuildFromInstalled(existing);
     }
 }
