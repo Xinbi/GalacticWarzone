@@ -46,11 +46,23 @@ public static class HullLoader
     {
         _hulls.Clear();
 
-        var shipsPath = GameDataLocator.GetPath("Ships");
-        if (!Directory.Exists(shipsPath))
+        if (TryLoadFrom(GameDataLocator.GetPath("Hulls"), "*.hull.json"))
             return;
 
-        foreach (var file in Directory.EnumerateFiles(shipsPath, "*.ship.json", SearchOption.AllDirectories))
+        if (TryLoadFrom(GameDataLocator.GetPath("Ships"), "*.hull.json"))
+            return;
+
+        TryLoadFrom(GameDataLocator.GetPath("Ships"), "*.ship.json", skipIfSlotsMissing: true);
+    }
+
+    private static bool TryLoadFrom(string path, string searchPattern, bool skipIfSlotsMissing = false)
+    {
+        if (!Directory.Exists(path))
+            return false;
+
+        var loaded = false;
+
+        foreach (var file in Directory.EnumerateFiles(path, searchPattern, SearchOption.AllDirectories))
         {
             using var stream = File.OpenRead(file);
             var template = JsonSerializer.Deserialize<HullTemplate>(stream, GameDataLocator.JsonOptions);
@@ -62,11 +74,27 @@ public static class HullLoader
             template.Utilities ??= new List<UtilitySlot>();
             template.Internals ??= new List<InternalSlot>();
 
+            if (skipIfSlotsMissing && !HasSlotIdentifiers(template))
+                continue;
+
             if (_hulls.ContainsKey(template.ClassName))
                 throw new InvalidDataException($"Duplicate hull class '{template.ClassName}' detected in '{file}'.");
 
             _hulls.Add(template.ClassName, Normalize(template));
+            loaded = true;
         }
+
+        return loaded;
+    }
+
+    private static bool HasSlotIdentifiers(HullTemplate template)
+    {
+        static bool HasIds<TSlot>(IEnumerable<TSlot> slots, Func<TSlot, string> selector)
+            => slots.Any(slot => !string.IsNullOrWhiteSpace(selector(slot)));
+
+        return HasIds(template.Hardpoints, slot => slot.SlotId)
+            || HasIds(template.Utilities, slot => slot.SlotId)
+            || HasIds(template.Internals, slot => slot.SlotId);
     }
 
     private static HullTemplate Normalize(HullTemplate template)
