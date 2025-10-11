@@ -1,0 +1,88 @@
+{
+  "SchemaVersion": 1,
+  "Id": "hull.sidewinder.mki",
+  "Name": "Sidewinder Mk I",
+  "Type": "hull",
+  "Class": 1,
+  "Base": {
+    "BaseCargoCapacity": 0,
+    "HullIntegrity": 100,
+    "Armor": 5,
+    "Mass": 12,
+    "BaseSpeed": 140,
+    "TurnRate": 55,
+    "SensorSig": 1,
+    "Crew": 1,
+    "FuelCapacity": 10,
+    "BasePowerDraw": 2
+  },
+  "Limits": {
+    "MaxReactorClass": 1
+  },
+  "Slots": {
+    "Hardpoints": [
+      {
+        "SlotId": "HP-0",
+        "MaxSize": 1
+      },
+      {
+        "SlotId": "HP-1",
+        "MaxSize": 1
+      }
+    ],
+    "Utilities": [
+      {
+        "SlotId": "UT-0",
+        "MaxClass": 1
+      },
+      {
+        "SlotId": "UT-1",
+        "MaxClass": 1
+      }
+    ],
+    "Internals": [
+      {
+        "SlotId": "IN-0",
+        "MaxClass": 1
+      },
+      {
+        "SlotId": "IN-1",
+        "MaxClass": 1
+      },
+      {
+        "SlotId": "IN-2",
+        "MaxClass": 1
+      },
+      {
+        "SlotId": "IN-3",
+        "MaxClass": 1
+      },
+      {
+        "SlotId": "IN-4",
+        "MaxClass": 2
+      },
+      {
+        "SlotId": "IN-5",
+        "MaxClass": 2
+      }
+    ]
+  },
+  "DefaultLoadout": {
+    "reactor": "reactor.mki",
+    "HP-0": "weapon.pulse.mki",
+    "HP-1": null,
+    "UT-0": "utility.shield.mki",
+    "UT-1": null,
+    "IN-0": "internal.cargopod.c1",
+    "IN-1": null,
+    "IN-2": null,
+    "IN-3": null,
+    "IN-4": null,
+    "IN-5": null
+  },
+  "Tags": [
+    "starter",
+    "light_fighter",
+    "civilian"
+  ]
+}

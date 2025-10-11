@@ -1,0 +1,13 @@
+{
+  "name": "galactic-warzone-tools",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Content tooling for Galactic Warzone",
+  "scripts": {
+    "migrate-content": "node tools/migrate-legacy.js",
+    "validate-content": "node tools/validate-content.js"
+  },
+  "dependencies": {
+    "ajv": "^8.12.0"
+  }
+}

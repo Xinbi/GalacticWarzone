@@ -1,0 +1,59 @@
+{
+  "SchemaVersion": 1,
+  "Id": "hull.courier.mki",
+  "Name": "Courier Mk I",
+  "Type": "hull",
+  "Class": 2,
+  "Base": {
+    "BaseCargoCapacity": 5,
+    "HullIntegrity": 0,
+    "Armor": 0,
+    "Mass": 0,
+    "BaseSpeed": 0,
+    "TurnRate": 0,
+    "SensorSig": 0,
+    "Crew": 0,
+    "FuelCapacity": 0,
+    "BasePowerDraw": 0
+  },
+  "Limits": {
+    "MaxReactorClass": 2
+  },
+  "Slots": {
+    "Hardpoints": [
+      {
+        "SlotId": "HP-0",
+        "MaxSize": 1
+      }
+    ],
+    "Utilities": [
+      {
+        "SlotId": "UT-0",
+        "MaxClass": 2
+      },
+      {
+        "SlotId": "UT-1",
+        "MaxClass": 2
+      }
+    ],
+    "Internals": [
+      {
+        "SlotId": "IN-0",
+        "MaxClass": 2
+      },
+      {
+        "SlotId": "IN-1",
+        "MaxClass": 2
+      }
+    ]
+  },
+  "DefaultLoadout": {
+    "reactor": "reactor.mk2",
+    "HP-0": "weapon.pulse.mki",
+    "UT-0": "utility.shield.mki",
+    "UT-1": "utility.afterburner.mki",
+    "IN-0": "internal.cargopod.c2",
+    "IN-1": null
+  },
+  "Tags": []
+}

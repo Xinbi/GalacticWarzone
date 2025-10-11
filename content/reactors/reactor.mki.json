@@ -1,0 +1,18 @@
+{
+  "SchemaVersion": 1,
+  "Id": "reactor.mki",
+  "Name": "Power Core Mk I",
+  "Type": "reactor",
+  "Class": 1,
+  "Stats": {
+    "Output": 12,
+    "Mass": 2,
+    "Heat": 1,
+    "Reliability": 0.98,
+    "Cost": 1200
+  },
+  "Tags": [
+    "starter",
+    "civilian"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "SchemaVersion": 1,
+  "Id": "reactor.mk2",
+  "Name": "Power Core Mk II",
+  "Type": "reactor",
+  "Class": 2,
+  "Stats": {
+    "Output": 20
+  },
+  "Tags": []
+}

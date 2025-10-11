@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "item.schema.json",
+  "title": "GWZ Item",
+  "type": "object",
+  "required": ["SchemaVersion", "Id", "Name", "Type", "Class"],
+  "properties": {
+    "SchemaVersion": { "type": "integer", "minimum": 1 },
+    "Id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(\\.[a-z0-9]+)+$"
+    },
+    "Name": { "type": "string", "minLength": 1 },
+    "Type": {
+      "enum": ["reactor", "hull", "weapon", "utility", "internal"]
+    },
+    "Class": { "type": "integer", "minimum": 1 },
+    "Tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "default": []
+    },
+    "Stats": {
+      "type": "object",
+      "properties": {
+        "Output": { "type": "number" },
+        "Mass": { "type": "number", "minimum": 0 },
+        "Heat": { "type": "number", "minimum": 0 },
+        "Reliability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "Cost": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "Base": {
+      "type": "object",
+      "properties": {
+        "BaseCargoCapacity": { "type": "number", "minimum": 0 },
+        "HullIntegrity": { "type": "number", "minimum": 0 },
+        "Armor": { "type": "number", "minimum": 0 },
+        "Mass": { "type": "number", "minimum": 0 },
+        "BaseSpeed": { "type": "number", "minimum": 0 },
+        "TurnRate": { "type": "number", "minimum": 0 },
+        "SensorSig": { "type": "number", "minimum": 0 },
+        "Crew": { "type": "integer", "minimum": 0 },
+        "FuelCapacity": { "type": "number", "minimum": 0 },
+        "BasePowerDraw": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "Limits": {
+      "type": "object",
+      "properties": {
+        "MaxReactorClass": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "Slots": {
+      "type": "object",
+      "properties": {
+        "Hardpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["SlotId", "MaxSize"],
+            "properties": {
+              "SlotId": { "type": "string", "minLength": 1 },
+              "MaxSize": { "type": "integer", "minimum": 1 },
+              "Kinds": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "Utilities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["SlotId", "MaxClass"],
+            "properties": {
+              "SlotId": { "type": "string", "minLength": 1 },
+              "MaxClass": { "type": "integer", "minimum": 1 },
+              "Kinds": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "Internals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["SlotId", "MaxClass"],
+            "properties": {
+              "SlotId": { "type": "string", "minLength": 1 },
+              "MaxClass": { "type": "integer", "minimum": 1 },
+              "Kinds": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "DefaultLoadout": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string", "minLength": 1 },
+          { "type": "null" }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "Type": { "const": "reactor" } } },
+      "then": {
+        "required": ["Stats"],
+        "properties": {
+          "Stats": { "required": ["Output"] }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "Type": { "const": "hull" } } },
+      "then": {
+        "required": ["Base", "Limits", "Slots", "DefaultLoadout"]
+      }
+    }
+  ],
+  "additionalProperties": false
+}
