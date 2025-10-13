@@ -1,0 +1,15 @@
+{
+  "SchemaVersion": 1,
+  "Id": "utility.thruster.mki",
+  "Name": "Reaction Thrusters Mk I",
+  "Type": "utility",
+  "Class": 1,
+  "Stats": {
+    "Thrust": 1.0,
+    "Mass": 1.5,
+    "Heat": 0.5,
+    "Reliability": 0.96,
+    "Cost": 900
+  },
+  "Tags": ["starter", "thruster", "civilian"]
+}

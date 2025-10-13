@@ -38,6 +38,13 @@
       {
         "SlotId": "UT-1",
         "MaxClass": 1
+      },
+      {
+        "SlotId": "UT-2",
+        "MaxClass": 1,
+        "Kinds": [
+          "thruster"
+        ]
       }
     ],
     "Internals": [
@@ -73,6 +80,7 @@
     "HP-1": null,
     "UT-0": "utility.shield.mki",
     "UT-1": null,
+    "UT-2": "utility.thruster.mki",
     "IN-0": "internal.cargopod.c1",
     "IN-1": null,
     "IN-2": null,

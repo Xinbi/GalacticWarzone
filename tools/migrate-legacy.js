@@ -49,6 +49,25 @@ const hullBaselinesByName = {
     },
     limits: {
       MaxReactorClass: 1
+    },
+    thruster: {
+      slotId: 'UT-2',
+      maxClass: 1,
+      defaultModule: 'utility.thruster.mki'
+    }
+  },
+  'Courier Mk I': {
+    thruster: {
+      slotId: 'UT-2',
+      maxClass: 2,
+      defaultModule: 'utility.thruster.mk2'
+    }
+  },
+  'Freighter Mk I': {
+    thruster: {
+      slotId: 'UT-2',
+      maxClass: 2,
+      defaultModule: 'utility.thruster.mk2'
     }
   }
 };
@@ -192,7 +211,7 @@ function migrateHull(legacy, filePath) {
     MaxReactorClass: parseClass(legacy.MaxReactorClass, baseline.limits?.MaxReactorClass || 1)
   }, baseline.limits || {});
 
-  return {
+  const hull = {
     SchemaVersion: 1,
     Id: id,
     Name: name,
@@ -220,6 +239,8 @@ function migrateHull(legacy, filePath) {
     DefaultLoadout: normalizeLoadout(legacy.DefaultLoadout || {}),
     Tags: dedupeStrings(baseline.tags || legacy.Tags || [])
   };
+  ensureThrusterSlot(hull, baseline);
+  return hull;
 }
 
 function parseSize(value, fallback) {
@@ -325,11 +346,79 @@ function dedupeStrings(values) {
   return result;
 }
 
+function ensureThrusterSlot(hull, baseline) {
+  const utilities = Array.isArray(hull.Slots?.Utilities) ? hull.Slots.Utilities : [];
+  if (!hull.Slots) {
+    hull.Slots = { Hardpoints: [], Utilities: utilities, Internals: [] };
+  }
+
+  const thrusterConfig = baseline?.thruster || {};
+  const preferredIds = [];
+  if (thrusterConfig.slotId) {
+    preferredIds.push(thrusterConfig.slotId);
+  }
+
+  let slot = utilities.find((s) => Array.isArray(s.Kinds) && s.Kinds.includes('thruster'));
+  let slotId = slot?.SlotId;
+
+  if (!slot) {
+    for (const candidate of preferredIds) {
+      slot = utilities.find((s) => s.SlotId === candidate);
+      if (slot) {
+        slotId = slot.SlotId;
+        break;
+      }
+    }
+  }
+
+  if (!slot) {
+    slotId = preferredIds[0] || `UT-${utilities.length}`;
+    slot = {
+      SlotId: slotId,
+      MaxClass: thrusterConfig.maxClass || hull.Class || 1
+    };
+    utilities.push(slot);
+  }
+
+  const desiredMaxClass = thrusterConfig.maxClass || slot.MaxClass || hull.Class || 1;
+  slot.MaxClass = desiredMaxClass;
+
+  const kinds = new Set(Array.isArray(slot.Kinds) ? slot.Kinds.filter(Boolean) : []);
+  kinds.add('thruster');
+  slot.Kinds = Array.from(kinds);
+
+  const defaultModule = thrusterConfig.defaultModule
+    || (desiredMaxClass > 1 ? 'utility.thruster.mk2' : 'utility.thruster.mki');
+
+  if (!Object.prototype.hasOwnProperty.call(hull.DefaultLoadout, slotId)
+      || hull.DefaultLoadout[slotId] === null
+      || hull.DefaultLoadout[slotId] === '') {
+    hull.DefaultLoadout[slotId] = defaultModule;
+  }
+}
+
 async function writeItem(item) {
-  const dir = path.join(contentRoot, `${item.Type}s`);
+  const dir = path.join(contentRoot, getTypeDirectory(item.Type));
   await fs.mkdir(dir, { recursive: true });
   const filePath = path.join(dir, `${item.Id}.json`);
   await fs.writeFile(filePath, JSON.stringify(item, null, 2) + '\n');
+}
+
+function getTypeDirectory(type) {
+  switch (type) {
+    case 'hull':
+      return 'hulls';
+    case 'reactor':
+      return 'reactors';
+    case 'weapon':
+      return 'weapons';
+    case 'utility':
+      return 'utilities';
+    case 'internal':
+      return 'internals';
+    default:
+      return `${type}s`;
+  }
 }
 
 function validateItem(validate, item, filePath) {

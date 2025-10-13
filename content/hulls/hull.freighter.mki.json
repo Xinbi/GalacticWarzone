@@ -38,6 +38,13 @@
       {
         "SlotId": "UT-1",
         "MaxClass": 2
+      },
+      {
+        "SlotId": "UT-2",
+        "MaxClass": 2,
+        "Kinds": [
+          "thruster"
+        ]
       }
     ],
     "Internals": [
@@ -63,7 +70,8 @@
     "UT-1": "utility.afterburner.mki",
     "IN-0": "internal.cargopod.c1",
     "IN-1": "internal.cargopod.c2",
-    "IN-2": null
+    "IN-2": null,
+    "UT-2": "utility.thruster.mk2"
   },
   "Tags": []
 }
