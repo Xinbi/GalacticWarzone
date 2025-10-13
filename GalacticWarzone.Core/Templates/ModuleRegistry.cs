@@ -24,27 +24,28 @@ public static class ModuleRegistry
             return false;
         }
 
+        var normalizedId = NormalizeId(moduleId);
         EnsureInitialized();
 
-        if (Reactors.TryGetValue(moduleId, out var reactor))
+        if (Reactors.TryGetValue(normalizedId, out var reactor))
         {
             spec = reactor;
             return true;
         }
 
-        if (Weapons.TryGetValue(moduleId, out var weapon))
+        if (Weapons.TryGetValue(normalizedId, out var weapon))
         {
             spec = weapon;
             return true;
         }
 
-        if (Utilities.TryGetValue(moduleId, out var utility))
+        if (Utilities.TryGetValue(normalizedId, out var utility))
         {
             spec = utility;
             return true;
         }
 
-        if (Internals.TryGetValue(moduleId, out var internalSpec))
+        if (Internals.TryGetValue(normalizedId, out var internalSpec))
         {
             spec = internalSpec;
             return true;
@@ -56,58 +57,98 @@ public static class ModuleRegistry
 
     public static ReactorSpec GetReactor(string id)
     {
+        if (string.IsNullOrWhiteSpace(id))
+            throw new ArgumentException("Id is required.", nameof(id));
+
+        var normalizedId = NormalizeId(id);
         EnsureInitialized();
-        if (!Reactors.TryGetValue(id, out var spec))
-            throw new KeyNotFoundException($"Reactor '{id}' was not found.");
+        if (!Reactors.TryGetValue(normalizedId, out var spec))
+            throw new KeyNotFoundException($"Reactor '{normalizedId}' was not found.");
         return spec;
     }
 
     public static WeaponSpec GetWeapon(string id)
     {
+        if (string.IsNullOrWhiteSpace(id))
+            throw new ArgumentException("Id is required.", nameof(id));
+
+        var normalizedId = NormalizeId(id);
         EnsureInitialized();
-        if (!Weapons.TryGetValue(id, out var spec))
-            throw new KeyNotFoundException($"Weapon '{id}' was not found.");
+        if (!Weapons.TryGetValue(normalizedId, out var spec))
+            throw new KeyNotFoundException($"Weapon '{normalizedId}' was not found.");
         return spec;
     }
 
     public static UtilitySpec GetUtility(string id)
     {
+        if (string.IsNullOrWhiteSpace(id))
+            throw new ArgumentException("Id is required.", nameof(id));
+
+        var normalizedId = NormalizeId(id);
         EnsureInitialized();
-        if (!Utilities.TryGetValue(id, out var spec))
-            throw new KeyNotFoundException($"Utility '{id}' was not found.");
+        if (!Utilities.TryGetValue(normalizedId, out var spec))
+            throw new KeyNotFoundException($"Utility '{normalizedId}' was not found.");
         return spec;
     }
 
     public static InternalSpec GetInternal(string id)
     {
+        if (string.IsNullOrWhiteSpace(id))
+            throw new ArgumentException("Id is required.", nameof(id));
+
+        var normalizedId = NormalizeId(id);
         EnsureInitialized();
-        if (!Internals.TryGetValue(id, out var spec))
-            throw new KeyNotFoundException($"Internal module '{id}' was not found.");
+        if (!Internals.TryGetValue(normalizedId, out var spec))
+            throw new KeyNotFoundException($"Internal module '{normalizedId}' was not found.");
         return spec;
     }
 
     public static bool TryGetWeapon(string id, out WeaponSpec spec)
     {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            spec = default!;
+            return false;
+        }
+
         EnsureInitialized();
-        return Weapons.TryGetValue(id, out spec!);
+        return Weapons.TryGetValue(NormalizeId(id), out spec!);
     }
 
     public static bool TryGetUtility(string id, out UtilitySpec spec)
     {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            spec = default!;
+            return false;
+        }
+
         EnsureInitialized();
-        return Utilities.TryGetValue(id, out spec!);
+        return Utilities.TryGetValue(NormalizeId(id), out spec!);
     }
 
     public static bool TryGetInternal(string id, out InternalSpec spec)
     {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            spec = default!;
+            return false;
+        }
+
         EnsureInitialized();
-        return Internals.TryGetValue(id, out spec!);
+        return Internals.TryGetValue(NormalizeId(id), out spec!);
     }
 
     public static bool TryGetReactor(string id, out ReactorSpec spec)
     {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            spec = default!;
+            return false;
+        }
+
         EnsureInitialized();
-        return Reactors.TryGetValue(id, out spec!);
+        return Reactors.TryGetValue(NormalizeId(id), out spec!);
     }
 
     private static void EnsureInitialized()
@@ -151,6 +192,8 @@ public static class ModuleRegistry
             if (string.IsNullOrWhiteSpace(id))
                 throw new InvalidDataException($"Module spec in '{file}' is missing an Id.");
 
+            id = NormalizeId(id);
+            AssignId(spec, id);
             add(spec);
         }
     }
@@ -163,5 +206,23 @@ public static class ModuleRegistry
             ModuleSpecBase module => module.Id,
             _ => null
         };
+    }
+
+    private static void AssignId<TSpec>(TSpec spec, string id)
+    {
+        switch (spec)
+        {
+            case ReactorSpec reactor:
+                reactor.Id = id;
+                break;
+            case ModuleSpecBase module:
+                module.Id = id;
+                break;
+        }
+    }
+
+    private static string NormalizeId(string id)
+    {
+        return id.Trim();
     }
 }

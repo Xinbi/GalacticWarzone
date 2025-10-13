@@ -100,9 +100,10 @@ public static class ShipAssembler
         if (string.IsNullOrWhiteSpace(reactorId))
             throw new ArgumentException("Reactor id is required.", nameof(reactorId));
 
+        var normalizedId = reactorId.Trim();
         var hull = HullLoader.Get(ship.ClassName);
-        if (!ModuleRegistry.TryGetReactor(reactorId, out var spec))
-            throw new KeyNotFoundException($"Reactor '{reactorId}' was not found.");
+        if (!ModuleRegistry.TryGetReactor(normalizedId, out var spec))
+            throw new KeyNotFoundException($"Reactor '{normalizedId}' was not found.");
 
         if (spec.Class > hull.MaxReactorClass)
             throw new InvalidOperationException($"Reactor class {spec.Class} exceeds hull max of {hull.MaxReactorClass}.");
