@@ -12,8 +12,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\GameData\Ships\**\*.ship.json">
-      <Link>GameData\Ships\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    <Content Include="..\GameData\**">
+      <Link>GameData\%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
