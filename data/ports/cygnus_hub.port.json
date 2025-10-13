@@ -1,0 +1,19 @@
+{
+  "SchemaVersion": 1,
+  "Id": "cygnus_hub",
+  "Name": "Cygnus Trade Hub",
+  "Sector": "sol",
+  "Specialty": "hi_tech",
+  "BaseStock": {
+    "ore.iron": 240,
+    "ore.copper": 160,
+    "food.protein": 220,
+    "tech.components": 420
+  },
+  "Stock": {
+    "ore.iron": 200,
+    "ore.copper": 150,
+    "food.protein": 200,
+    "tech.components": 450
+  }
+}

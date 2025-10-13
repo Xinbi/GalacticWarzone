@@ -5,6 +5,7 @@ using GalacticWarzone;
 using GalacticWarzone.Contracts;
 using GalacticWarzone.Core;
 using GalacticWarzone.Core.Templates;
+using GalacticWarzone.Core.Trading;
 using GalacticWarzone.Server;
 using GalacticWarzone.Core.Templates;
 
@@ -33,6 +34,13 @@ var galaxy = GalaxyGenerator.LoadOrGenerate(GalaxyFile, 2000);
 
 var sectorsByNum = galaxy.Sectors.ToDictionary(s => s.SectorNumber);
 var players = PlayerStorage.Load(PlayersFile);
+
+var dataRoot = Path.Combine(AppContext.BaseDirectory, "data");
+var commodityCatalog = new JsonCommodityCatalog(dataRoot);
+var portRepository = new JsonPortRepository(dataRoot);
+var pricingService = new SimplePricingService();
+var tradeService = new TradeService(portRepository, commodityCatalog, pricingService);
+var tradeStates = new Dictionary<string, PlayerState>(StringComparer.OrdinalIgnoreCase);
 
 // --- Versioned route group for v1 ---
 var api = app.MapGroup("/api/v1");
@@ -68,6 +76,32 @@ void EnsureShip(Player player)
     ShipMetrics.UpdateDerivedProperties(player.Ship);
 }
 
+PlayerState GetOrCreateTradeState(Player player)
+{
+    if (!tradeStates.TryGetValue(player.Name, out var state))
+    {
+        state = new PlayerState
+        {
+            Name = player.Name,
+            Credits = player.Credits,
+            Sector = "sol"
+        };
+        tradeStates[player.Name] = state;
+        tradeService.Dock(state, "alpha_prime");
+    }
+    else
+    {
+        state.Credits = player.Credits;
+    }
+
+    return state;
+}
+
+void SyncCredits(Player player, PlayerState trade)
+{
+    player.Credits = (int)trade.Credits;
+}
+
 // ---------- Minimal API ----------
 app.MapGet("/api/v1/galaxy", () => new { sectors = galaxy.Sectors.Count, seed = galaxy.Seed });
 
@@ -97,8 +131,10 @@ app.MapPost("/api/v1/player/login", (LoginReq req) =>
         p.LastSeenUtc = DateTime.UtcNow;
         EnsureShip(p);
     }
+    var trade = GetOrCreateTradeState(p);
+    p.Credits = (int)trade.Credits;
     PlayerStorage.Save(PlayersFile, players);
-    return Results.Ok(ToPlayerView(p));
+    return Results.Ok(new PlayerLoginView(ToPlayerView(p), trade));
 });
 
 app.MapGet("/api/v1/player/{name}", (string name) =>
@@ -122,7 +158,9 @@ app.MapPost("/api/v1/player/{name}/move", (string name, MoveReq req) =>
 app.MapGet("/api/v1/player/{name}/status", (string name) =>
 {
     if (!players.TryGetValue(name, out var p)) return Results.NotFound();
-    return Results.Ok(ToPlayerStatusView(p));
+    var trade = GetOrCreateTradeState(p);
+    p.Credits = (int)trade.Credits;
+    return Results.Ok(new PlayerStatusWithTrade(ToPlayerStatusView(p), trade));
 });
 
 // GET /api/v1/player/{name}/scan
@@ -161,6 +199,70 @@ app.MapGet("/api/v1/player/{name}/scan", (string name) =>
     })
     .WithName("Scan");
 
+api.MapGet("/api/v1/ports/{portId}/market", (string portId) =>
+{
+    try
+    {
+        var market = tradeService.ListMarket(portId);
+        return Results.Ok(market);
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { error = ex.Message });
+    }
+});
+
+api.MapPost("/api/v1/trade/{playerName}/dock", (string playerName, DockRequest req) =>
+{
+    if (!players.TryGetValue(playerName, out var player)) return Results.NotFound();
+    var trade = GetOrCreateTradeState(player);
+    try
+    {
+        tradeService.Dock(trade, req.PortId);
+        SyncCredits(player, trade);
+        PlayerStorage.Save(PlayersFile, players);
+        return Results.Ok(trade);
+    }
+    catch (Exception ex) when (ex is InvalidOperationException or ArgumentNullException or KeyNotFoundException)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
+});
+
+api.MapPost("/api/v1/trade/{playerName}/buy", (string playerName, TradeRequest req) =>
+{
+    if (!players.TryGetValue(playerName, out var player)) return Results.NotFound();
+    var trade = GetOrCreateTradeState(player);
+    try
+    {
+        tradeService.Buy(req.PortId, req.ItemId, req.Qty, trade);
+        SyncCredits(player, trade);
+        PlayerStorage.Save(PlayersFile, players);
+        return Results.Ok(trade);
+    }
+    catch (Exception ex) when (ex is InvalidOperationException or ArgumentNullException or ArgumentOutOfRangeException or KeyNotFoundException)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
+});
+
+api.MapPost("/api/v1/trade/{playerName}/sell", (string playerName, TradeRequest req) =>
+{
+    if (!players.TryGetValue(playerName, out var player)) return Results.NotFound();
+    var trade = GetOrCreateTradeState(player);
+    try
+    {
+        tradeService.Sell(req.PortId, req.ItemId, req.Qty, trade);
+        SyncCredits(player, trade);
+        PlayerStorage.Save(PlayersFile, players);
+        return Results.Ok(trade);
+    }
+    catch (Exception ex) when (ex is InvalidOperationException or ArgumentNullException or ArgumentOutOfRangeException or KeyNotFoundException)
+    {
+        return Results.BadRequest(new { error = ex.Message });
+    }
+});
+
 app.Run();
 
 namespace GalacticWarzone.Server
@@ -169,4 +271,8 @@ namespace GalacticWarzone.Server
     record LoginReq(string Name);
 
     record MoveReq(int To);
+    record PlayerLoginView(PlayerView Player, PlayerState Trade);
+    record PlayerStatusWithTrade(PlayerStatusView Status, PlayerState Trade);
+    record DockRequest(string PortId);
+    record TradeRequest(string PortId, string ItemId, int Qty);
 }

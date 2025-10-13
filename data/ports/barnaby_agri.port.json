@@ -1,0 +1,19 @@
+{
+  "SchemaVersion": 1,
+  "Id": "barnaby_agri",
+  "Name": "Barnaby Agricultural Hub",
+  "Sector": "sol",
+  "Specialty": "agri",
+  "BaseStock": {
+    "ore.iron": 200,
+    "ore.copper": 120,
+    "food.protein": 500,
+    "tech.components": 110
+  },
+  "Stock": {
+    "ore.iron": 160,
+    "ore.copper": 100,
+    "food.protein": 520,
+    "tech.components": 100
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "SchemaVersion": 1,
+  "Id": "alpha_prime",
+  "Name": "Alpha Prime Station",
+  "Sector": "sol",
+  "Specialty": "mining",
+  "BaseStock": {
+    "ore.iron": 600,
+    "ore.copper": 300,
+    "food.protein": 180,
+    "tech.components": 90
+  },
+  "Stock": {
+    "ore.iron": 600,
+    "ore.copper": 300,
+    "food.protein": 140,
+    "tech.components": 60
+  }
+}

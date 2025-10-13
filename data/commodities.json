@@ -1,0 +1,33 @@
+{
+  "SchemaVersion": 1,
+  "Commodities": [
+    {
+      "Id": "ore.iron",
+      "Name": "Iron Ore",
+      "BasePrice": 120,
+      "UnitSize": 1,
+      "Tags": ["mining", "bulk"]
+    },
+    {
+      "Id": "ore.copper",
+      "Name": "Copper Ore",
+      "BasePrice": 160,
+      "UnitSize": 1,
+      "Tags": ["mining", "bulk"]
+    },
+    {
+      "Id": "food.protein",
+      "Name": "Protein Rations",
+      "BasePrice": 90,
+      "UnitSize": 1,
+      "Tags": ["agri", "consumable"]
+    },
+    {
+      "Id": "tech.components",
+      "Name": "Quantum Components",
+      "BasePrice": 320,
+      "UnitSize": 1,
+      "Tags": ["hi_tech", "advanced"]
+    }
+  ]
+}
