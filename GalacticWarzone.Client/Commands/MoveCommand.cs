@@ -30,6 +30,10 @@ public sealed class MoveCommand : IClientCommand
         if (pv is null) return true;
 
         Console.WriteLine($"\nYou are in sector #{pv.Sector}");
+        if (pv.Port is not null)
+        {
+            Console.WriteLine($"Port: {pv.Port.Name} ({pv.Port.Specialty})");
+        }
         Console.WriteLine("You can move to:");
         Console.WriteLine("  " + string.Join(", ", pv.Links));
         Console.WriteLine();

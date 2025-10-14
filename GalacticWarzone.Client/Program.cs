@@ -16,6 +16,10 @@ if (!loginResp.IsSuccessStatusCode) { Console.WriteLine("Login failed."); return
 
 var pv = await loginResp.Content.ReadFromJsonAsync<PlayerView>();
 Console.WriteLine($"\nYou are in sector #{pv!.Sector}");
+if (pv.Port is not null)
+{
+    Console.WriteLine($"Port: {pv.Port.Name} ({pv.Port.Specialty})");
+}
 Console.WriteLine($"Credits: {pv.Credits}");
 Console.WriteLine($"Last seen (UTC): {pv.LastSeenUtc:u}");
 Console.WriteLine("You can move to:");

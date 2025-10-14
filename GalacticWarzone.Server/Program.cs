@@ -49,6 +49,9 @@ var portSummariesBySector = portRepository.All()
             return new PortSummary(port.Id, port.Name, port.Specialty);
         });
 
+PortSummary? GetPortSummary(int sectorId) =>
+    portSummariesBySector.TryGetValue(sectorId, out var summary) ? summary : null;
+
 // --- Versioned route group for v1 ---
 var api = app.MapGroup("/api/v1");
 
@@ -57,7 +60,8 @@ PlayerView ToPlayerView(Player player)
     var links = sectorsByNum[player.Sector].Links.Values.OrderBy(x => x).ToArray();
     EnsureShip(player);
     var summary = ShipMetrics.CreateSummary(player.Ship);
-    return new PlayerView(player.Name, player.Sector, links, player.Credits, player.LastSeenUtc, summary);
+    var port = GetPortSummary(player.Sector);
+    return new PlayerView(player.Name, player.Sector, links, player.Credits, player.LastSeenUtc, summary, port);
 }
 
 PlayerStatusView ToPlayerStatusView(Player player)
@@ -66,7 +70,8 @@ PlayerStatusView ToPlayerStatusView(Player player)
     EnsureShip(player);
     var summary = ShipMetrics.CreateSummary(player.Ship);
     var loadout = ShipMetrics.GetInstalledModuleNames(player.Ship);
-    return new PlayerStatusView(player.Name, player.Sector, links, player.Credits, player.LastSeenUtc, loadout, summary);
+    var port = GetPortSummary(player.Sector);
+    return new PlayerStatusView(player.Name, player.Sector, links, player.Credits, player.LastSeenUtc, loadout, summary, port);
 }
 
 void EnsureShip(Player player)
@@ -171,7 +176,7 @@ app.MapGet("/api/v1/player/{name}/scan", (string name) =>
                 adjacent[to] = names;
         }
 
-        portSummariesBySector.TryGetValue(p.Sector, out var portSummary);
+        var portSummary = GetPortSummary(p.Sector);
 
         var view = new ScanView(p.Sector, links, here, adjacent, portSummary);
         return Results.Ok(view);
@@ -182,7 +187,7 @@ app.MapPost("/api/v1/player/{name}/land", (string name) =>
 {
     if (!players.TryGetValue(name, out var p)) return Results.NotFound();
 
-    if (!portSummariesBySector.TryGetValue(p.Sector, out var summary))
+    if (GetPortSummary(p.Sector) is not { } summary)
     {
         return Results.BadRequest(new { error = "There is no port in this sector." });
     }

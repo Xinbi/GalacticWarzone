@@ -28,6 +28,10 @@ public sealed class StatusCommand : IClientCommand
 
         Console.WriteLine($"\nCommander {status.Name}");
         Console.WriteLine($"Sector #{status.Sector}");
+        if (status.Port is not null)
+        {
+            Console.WriteLine($"Port: {status.Port.Name} ({status.Port.Specialty})");
+        }
         Console.WriteLine($"Credits: {status.Credits}");
         Console.WriteLine($"Last seen (UTC): {status.LastSeenUtc:u}");
         Console.WriteLine("You can move to:");

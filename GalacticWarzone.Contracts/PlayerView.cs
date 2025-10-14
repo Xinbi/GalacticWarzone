@@ -8,4 +8,5 @@ public record PlayerView(
     int[] Links,
     int Credits,
     DateTime LastSeenUtc,
-    ShipSummary? Ship = null);
+    ShipSummary? Ship = null,
+    PortSummary? Port = null);

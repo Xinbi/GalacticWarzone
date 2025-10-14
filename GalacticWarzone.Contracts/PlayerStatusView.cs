@@ -9,4 +9,5 @@ public record PlayerStatusView(
     int Credits,
     DateTime LastSeenUtc,
     string[] ShipLoadout,
-    ShipSummary? Ship = null);
+    ShipSummary? Ship = null,
+    PortSummary? Port = null);
