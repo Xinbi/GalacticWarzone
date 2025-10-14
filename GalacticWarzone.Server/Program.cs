@@ -4,9 +4,9 @@ using System.Linq;
 using GalacticWarzone;
 using GalacticWarzone.Contracts;
 using GalacticWarzone.Core;
+using GalacticWarzone.Core.Economy;
 using GalacticWarzone.Core.Templates;
 using GalacticWarzone.Server;
-using GalacticWarzone.Core.Templates;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls("http://localhost:5080");
@@ -33,6 +33,21 @@ var galaxy = GalaxyGenerator.LoadOrGenerate(GalaxyFile, 2000);
 
 var sectorsByNum = galaxy.Sectors.ToDictionary(s => s.SectorNumber);
 var players = PlayerStorage.Load(PlayersFile);
+
+var commodityCatalog = new JsonCommodityCatalog(GameDataLocator.CommoditiesFile);
+var portRepository = new JsonPortRepository(GameDataLocator.PortsDirectory);
+var pricingService = new SimplePricingService();
+var tradeService = new TradeService(pricingService, portRepository);
+
+var portSummariesBySector = portRepository.All()
+    .GroupBy(p => p.SectorId)
+    .ToDictionary(
+        g => g.Key,
+        g =>
+        {
+            var port = g.First();
+            return new PortSummary(port.Id, port.Name, port.Specialty);
+        });
 
 // --- Versioned route group for v1 ---
 var api = app.MapGroup("/api/v1");
@@ -156,10 +171,47 @@ app.MapGet("/api/v1/player/{name}/scan", (string name) =>
                 adjacent[to] = names;
         }
 
-        var view = new ScanView(p.Sector, links, here, adjacent);
+        portSummariesBySector.TryGetValue(p.Sector, out var portSummary);
+
+        var view = new ScanView(p.Sector, links, here, adjacent, portSummary);
         return Results.Ok(view);
     })
     .WithName("Scan");
+
+app.MapPost("/api/v1/player/{name}/land", (string name) =>
+{
+    if (!players.TryGetValue(name, out var p)) return Results.NotFound();
+
+    if (!portSummariesBySector.TryGetValue(p.Sector, out var summary))
+    {
+        return Results.BadRequest(new { error = "There is no port in this sector." });
+    }
+
+    PortDef port;
+    try
+    {
+        port = portRepository.Get(summary.Id);
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem($"Unable to load port '{summary.Id}': {ex.Message}");
+    }
+
+    var market = tradeService
+        .ListMarket(port, commodityCatalog)
+        .Select(line =>
+        {
+            var commodity = commodityCatalog.Get(line.itemId);
+            return new MarketLineView(commodity.Id, commodity.DisplayName, commodity.Unit, line.price, line.stock);
+        })
+        .ToArray();
+
+    p.LastSeenUtc = DateTime.UtcNow;
+    PlayerStorage.Save(PlayersFile, players);
+
+    var landing = new PortLandingView(summary, market);
+    return Results.Ok(landing);
+});
 
 app.Run();
 

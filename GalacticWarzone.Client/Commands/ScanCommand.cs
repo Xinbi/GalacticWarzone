@@ -29,6 +29,12 @@ public sealed class ScanCommand : IClientCommand
         Console.WriteLine("You can move to:");
         Console.WriteLine("  " + string.Join(", ", scan.Links));
 
+        if (scan.Port is not null)
+        {
+            Console.WriteLine($"Port present: {scan.Port.Name} [{scan.Port.Specialty}]");
+            Console.WriteLine("Type 'land' to dock and view the market.");
+        }
+
         if (scan.Here?.Length > 0) Console.WriteLine($"Also here: {string.Join(", ", scan.Here)}");
         if (scan.Adjacent is { Count: > 0 })
         {

@@ -31,3 +31,7 @@ To experiment manually in a script or console project:
    ```
 
 All trade operations persist the updated port definition back to `GameData/Ports`, so the economy state survives between sessions.
+
+## Client tips
+
+In the console client you can `scan` a sector to see whether a port is present. When a port is available, use the new `land` (or `dock`) command to dock and view live market pricing pulled from the trading services.
