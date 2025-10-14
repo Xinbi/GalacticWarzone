@@ -4,7 +4,7 @@ namespace GalacticWarzone.Core
 {
     public static class DotExporter
     {
-        public static string Build(GalaxyData galaxy, bool includeDimensionalEdges = true)
+        public static string Build(Galaxy galaxy, bool includeDimensionalEdges = true)
         {
             var sb = new System.Text.StringBuilder();
             sb.AppendLine("graph Galaxy {");

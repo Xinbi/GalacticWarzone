@@ -15,7 +15,7 @@ public sealed class PortPlacementService
         _catalog = catalog;
     }
 
-    public IReadOnlyList<PortDef> GeneratePorts(GalaxyData galaxy, PortPlacementOptions opts)
+    public IReadOnlyList<PortDef> GeneratePorts(Galaxy galaxy, PortPlacementOptions opts)
     {
         var sectorsById = galaxy.Sectors.ToDictionary(s => s.SectorNumber);
         var adjacency = galaxy.Sectors.ToDictionary(s => s.SectorNumber, s => s.Links.Values.ToList());

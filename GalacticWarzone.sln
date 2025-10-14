@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GalacticWarzone.Core.Tests"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GalacticWarzone.Contracts", ".\GalacticWarzone.Contracts\GalacticWarzone.Contracts.csproj", "{7F133CB2-4946-4332-A4A6-64770012D3B8}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GalacticWarzone.Server.Tests", ".\GalacticWarzone.Server.Tests\GalacticWarzone.Server.Tests.csproj", "{8E753F81-1B0C-4E6F-A30E-95782753C691}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{E31F5D93-0C83-48B6-9825-6B2A0A959A52}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E31F5D93-0C83-48B6-9825-6B2A0A959A52}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E31F5D93-0C83-48B6-9825-6B2A0A959A52}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8E753F81-1B0C-4E6F-A30E-95782753C691}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8E753F81-1B0C-4E6F-A30E-95782753C691}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8E753F81-1B0C-4E6F-A30E-95782753C691}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8E753F81-1B0C-4E6F-A30E-95782753C691}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
