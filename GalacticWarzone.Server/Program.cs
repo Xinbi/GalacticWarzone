@@ -91,7 +91,7 @@ app.Run();
 namespace GalacticWarzone.Server
 {
     // ---------- DTOs ----------
-    record LoginReq(string Name);
+    public record LoginReq(string Name);
 
-    record MoveReq(int To);
+    public record MoveReq(int To);
 }
