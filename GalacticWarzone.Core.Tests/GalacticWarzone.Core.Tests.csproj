@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GalacticWarzone.Core\GalacticWarzone.Core.csproj" />
+    <ProjectReference Include="..\GalacticWarzone.Server\GalacticWarzone.Server.csproj" />
   </ItemGroup>
 
   <ItemGroup>
