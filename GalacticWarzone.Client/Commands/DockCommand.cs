@@ -4,23 +4,23 @@ using GalacticWarzone.Contracts;
 
 namespace GalacticWarzone.Client.Commands;
 
-[Command("land", "dock")]
-public sealed class LandCommand : IClientCommand
+[Command("dock", "d")]
+public sealed class DockCommand : IClientCommand
 {
-    public string Name => "land";
-    public IEnumerable<string> Aliases => new[] { "dock" };
+    public string Name => "dock";
+    public IEnumerable<string> Aliases => new []{"d"};
     public string Description => "Land at the local port (if present) and view market prices.";
 
     public bool CanHandle(string input)
-        => input.Equals("land", StringComparison.OrdinalIgnoreCase)
-           || input.Equals("dock", StringComparison.OrdinalIgnoreCase);
+        => input.Equals("dock", StringComparison.OrdinalIgnoreCase) ||
+           input.Equals("d", StringComparison.OrdinalIgnoreCase);
 
     public async Task<bool> ExecuteAsync(CommandContext ctx, string input)
     {
         HttpResponseMessage resp;
         try
         {
-            resp = await ctx.Http.PostAsync($"{ctx.BaseUrl}/player/{ctx.PlayerName}/land", content: null);
+            resp = await ctx.Http.PostAsync($"{ctx.BaseUrl}/player/{ctx.PlayerName}/dock", content: null);
         }
         catch (HttpRequestException ex)
         {
@@ -60,7 +60,7 @@ public sealed class LandCommand : IClientCommand
             }
             else
             {
-                Console.WriteLine("Landing failed.");
+                Console.WriteLine("docking failed.");
             }
             return true;
         }
@@ -68,7 +68,7 @@ public sealed class LandCommand : IClientCommand
         var landing = await resp.Content.ReadFromJsonAsync<PortLandingView>();
         if (landing is null)
         {
-            Console.WriteLine("Landing failed.");
+            Console.WriteLine("Docking failed.");
             return true;
         }
 

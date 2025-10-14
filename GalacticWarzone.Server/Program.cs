@@ -183,7 +183,7 @@ app.MapGet("/api/v1/player/{name}/scan", (string name) =>
     })
     .WithName("Scan");
 
-app.MapPost("/api/v1/player/{name}/land", (string name) =>
+app.MapPost("/api/v1/player/{name}/dock", (string name) =>
 {
     if (!players.TryGetValue(name, out var p)) return Results.NotFound();
 

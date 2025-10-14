@@ -6,7 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace GalacticWarzone.Core.Templates;
 
-internal static class GameDataLocator
+public static class GameDataLocator
 {
     private static readonly Lazy<JsonSerializerOptions> _options = new(() => new JsonSerializerOptions
     {
