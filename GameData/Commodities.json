@@ -1,0 +1,5 @@
+{
+  "ore":  { "displayName": "Ore",  "basePrice": 40,  "unit": "t" },
+  "food": { "displayName": "Food", "basePrice": 25,  "unit": "crates" },
+  "tech": { "displayName": "Tech", "basePrice": 120, "unit": "modules" }
+}

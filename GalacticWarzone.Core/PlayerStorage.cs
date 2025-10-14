@@ -32,6 +32,7 @@ public static class PlayerStorage
             }
 
             player.Ship = BuildShip(player.Ship);
+            player.Cargo ??= new(StringComparer.OrdinalIgnoreCase);
         }
 
         return data.ToDictionary(p => p.Name, StringComparer.OrdinalIgnoreCase);
@@ -42,6 +43,7 @@ public static class PlayerStorage
         foreach (var player in players.Values)
         {
             player.Ship = BuildShip(player.Ship);
+            player.Cargo ??= new(StringComparer.OrdinalIgnoreCase);
         }
 
         var list = players.Values.OrderBy(p => p.Name).ToList();

@@ -1,0 +1,14 @@
+{
+  "id": "cygnus_hub",
+  "name": "Cygnus Hub",
+  "sectorId": 31,
+  "specialty": "hi_tech",
+  "market": {
+    "portId": "cygnus_hub",
+    "lines": {
+      "ore":  { "itemId": "ore",  "stock": 250, "price": null },
+      "food": { "itemId": "food", "stock": 250, "price": null },
+      "tech": { "itemId": "tech", "stock": 300, "price": null }
+    }
+  }
+}

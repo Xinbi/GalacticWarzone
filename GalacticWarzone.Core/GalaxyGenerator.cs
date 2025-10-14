@@ -1,6 +1,8 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using GalacticWarzone.Contracts;
+using GalacticWarzone.Core.Economy;
+using GalacticWarzone.Core.Templates;
 
 namespace GalacticWarzone.Core;
 
@@ -77,6 +79,7 @@ public static class GalaxyGenerator
             var json = File.ReadAllText(filePath);
             var data = JsonSerializer.Deserialize<GalaxyData>(json);
             Console.WriteLine($"Loaded galaxy with {data?.Sectors.Count} sectors (seed {data?.Seed}).");
+            EnsurePorts(data!);
             return data!;
         }
 
@@ -94,6 +97,7 @@ public static class GalaxyGenerator
         File.WriteAllText(filePath, jsonNew);
         Console.WriteLine($"Generated new galaxy with {map.Count} sectors. Seed = {seed}. Saved to {filePath}.");
 
+        EnsurePorts(dataNew);
         return dataNew;
     }
 
@@ -191,5 +195,20 @@ public static class GalaxyGenerator
             int j = rng.Next(i + 1);
             (list[i], list[j]) = (list[j], list[i]);
         }
+    }
+
+    private static void EnsurePorts(GalaxyData galaxy)
+    {
+        var catalog = new JsonCommodityCatalog(GameDataLocator.CommoditiesFile);
+        var repo = new JsonPortRepository(GameDataLocator.PortsDirectory);
+        var placement = new PortPlacementService(repo, catalog);
+        var opts = new PortPlacementOptions
+        {
+            PortDensity = 0.20,
+            MinSectorIdAllowed = 18,
+            MinGraphDistanceBetweenPorts = 3,
+            RngSeed = 4242
+        };
+        placement.GeneratePorts(galaxy, opts);
     }
 }

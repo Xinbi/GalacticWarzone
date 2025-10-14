@@ -20,6 +20,10 @@ internal static class GameDataLocator
 
     public static JsonSerializerOptions JsonOptions => _options.Value;
 
+    public static string CommoditiesFile => GetPath("Commodities.json");
+
+    public static string PortsDirectory => GetPath("Ports");
+
     public static string GetPath(params string[] segments)
     {
         var root = ResolveGameDataPath();

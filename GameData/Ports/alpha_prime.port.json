@@ -1,0 +1,14 @@
+{
+  "id": "alpha_prime",
+  "name": "Alpha Prime Station",
+  "sectorId": 18,
+  "specialty": "mining",
+  "market": {
+    "portId": "alpha_prime",
+    "lines": {
+      "ore":  { "itemId": "ore",  "stock": 600, "price": null },
+      "food": { "itemId": "food", "stock": 180, "price": null },
+      "tech": { "itemId": "tech", "stock": 90,  "price": null }
+    }
+  }
+}

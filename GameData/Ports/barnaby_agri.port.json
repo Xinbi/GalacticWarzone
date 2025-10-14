@@ -1,0 +1,14 @@
+{
+  "id": "barnaby_agri",
+  "name": "Barnaby Agri Co-op",
+  "sectorId": 24,
+  "specialty": "agri",
+  "market": {
+    "portId": "barnaby_agri",
+    "lines": {
+      "ore":  { "itemId": "ore",  "stock": 250, "price": null },
+      "food": { "itemId": "food", "stock": 600, "price": null },
+      "tech": { "itemId": "tech", "stock": 120, "price": null }
+    }
+  }
+}
