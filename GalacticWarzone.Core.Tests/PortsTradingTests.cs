@@ -168,10 +168,10 @@ public sealed class PortsTradingTests
         Assert.Throws<InvalidOperationException>(() => service.Sell(port, "tech", 1, player, catalog));
     }
 
-    private static GalaxyData BuildGalaxy(int targetSectors, int seed)
+    private static Galaxy BuildGalaxy(int targetSectors, int seed)
     {
         var generated = GalaxyGenerator.Generate(targetSectors, seed);
-        return new GalaxyData(seed, generated.Values.ToList());
+        return new Galaxy(seed, generated.Values.ToList());
     }
 
     private static int GraphDistance(int start, int target, Dictionary<int, List<int>> adjacency, int maxDepth)

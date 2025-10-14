@@ -71,13 +71,13 @@ public static class GalaxyGenerator
     };
 
 
-    public static GalaxyData LoadOrGenerate(string filePath, int targetSectors = 128)
+    public static Galaxy LoadOrGenerate(string filePath, int targetSectors = 128)
     {
         if (File.Exists(filePath))
         {
             Console.WriteLine($"Loading existing galaxy from {filePath}...");
             var json = File.ReadAllText(filePath);
-            var data = JsonSerializer.Deserialize<GalaxyData>(json);
+            var data = JsonSerializer.Deserialize<Galaxy>(json);
             Console.WriteLine($"Loaded galaxy with {data?.Sectors.Count} sectors (seed {data?.Seed}).");
             EnsurePorts(data!);
             return data!;
@@ -85,7 +85,7 @@ public static class GalaxyGenerator
 
         int seed = Environment.TickCount;
         var map = Generate(targetSectors, seed);
-        var dataNew = new GalaxyData(seed, new List<Sector>(map.Values));
+        var dataNew = new Galaxy(seed, new List<Sector>(map.Values));
 
         var opts = new JsonSerializerOptions
         {
@@ -197,7 +197,7 @@ public static class GalaxyGenerator
         }
     }
 
-    private static void EnsurePorts(GalaxyData galaxy)
+    private static void EnsurePorts(Galaxy galaxy)
     {
         var catalog = new JsonCommodityCatalog(GameDataLocator.CommoditiesFile);
         var repo = new JsonPortRepository(GameDataLocator.PortsDirectory);
