@@ -1,0 +1,18 @@
+{
+  "Id": "module.core.plating.reinforced",
+  "Name": "Reinforced Plating",
+  "Description": "Heavier armor with improved resistance to absolute damage.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 2,
+  "Cost": 100,
+  "PowerUse": 0,
+  "Class": 2,
+  "Rating": "D",
+  "Integrity": 60,
+  "AbsoluteResistance": 0.4,
+  "ExplosiveResistance": -0.4,
+  "KineticResistance": -0.2,
+  "ThermalResistance": 0.0,
+  "CausticResistance": 0.0
+}

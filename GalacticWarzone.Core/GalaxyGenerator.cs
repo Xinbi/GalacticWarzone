@@ -2,7 +2,6 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using GalacticWarzone.Contracts;
 using GalacticWarzone.Core.Economy;
-using GalacticWarzone.Core.Templates;
 
 namespace GalacticWarzone.Core;
 

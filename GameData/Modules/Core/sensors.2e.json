@@ -1,0 +1,19 @@
+{
+  "Id": "module.core.sensors.2e",
+  "Name": "2E Sensor Suite",
+  "Description": "Baseline sensor array providing local contact awareness and short-range active scans.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 2,
+  "Cost": 350,
+  "PowerUse": 1,
+  "Class": 2,
+  "Rating": "E",
+  "Integrity": 40,
+  "PassiveRangeSectors": 0,
+  "ActiveScanRangeSectors": 1,
+  "ActiveScanCooldown": 3,
+  "TargetingAccuracy": 0.05,
+  "StealthDetection": 0.1,
+  "JamResistance": 0.0
+}

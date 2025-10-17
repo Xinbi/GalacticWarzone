@@ -1,0 +1,18 @@
+{
+  "Id": "module.core.plating.reactive",
+  "Name": "Reactive Plating",
+  "Description": "Advanced composite armor that dynamically hardens against kinetic and explosive impacts, though it performs poorly under sustained thermal assault.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 4,
+  "Cost": 800,
+  "PowerUse": 0,
+  "Class": 3,
+  "Rating": "B",
+  "Integrity": 70,
+  "AbsoluteResistance": 1.0,
+  "ExplosiveResistance": 0.2,
+  "KineticResistance": 0.25,
+  "ThermalResistance": -0.4,
+  "CausticResistance": 0.0
+}

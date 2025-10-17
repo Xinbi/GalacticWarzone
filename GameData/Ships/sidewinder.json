@@ -1,0 +1,31 @@
+{
+  "Id": "ship.sidewinder",
+  "Name": "Sidewinder Mk I",
+  "Manufacturer": "Core Dynamics",
+  "Description": "Entry-level multipurpose scout with light hardpoints and compact internals.",
+  "Cost" : 32000,
+  "Speed": 220,
+  "ShieldStrength": 80,
+  "Integrity": 108,
+  "Cargo": 0.0,
+  "PassengerCapacity": 1,
+  "Fuel": 0.0,
+  "HullMass": 25.0,
+  "HullHardness": 20,
+  "PowerPlantMaxClass": 2,
+  "ThrusterMaxClass": 2,
+  "PhaseDriveMaxClass": 2,
+  "LifeSupportMaxClass": 1,
+  "CapacitorMaxClass": 1,
+  "SensorMaxClass": 1,
+  "FuelTankMaxClass": 1,
+
+  "HardpointSlots": [
+    { "Size": "Small",   "Count": 2 },
+    { "Size": "Utility", "Count": 2 }
+  ],
+  "OptionalModuleSlots": [
+    { "Class": 1, "Count": 5 },
+    { "Class": 2, "Count": 2 }
+  ]
+}

@@ -11,11 +11,16 @@
     <ProjectReference Include="..\GalacticWarzone.Contracts\GalacticWarzone.Contracts.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Content Include="..\GameData\**">
+  <ItemGroup> 
+    <Content Include="..\GameData\**\*.*">
       <Link>GameData\%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Modules\Optional\" />
+  </ItemGroup>
+
 
 </Project>

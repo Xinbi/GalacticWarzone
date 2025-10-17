@@ -1,0 +1,16 @@
+{
+  "Id": "module.core.phasedrive.2e",
+  "Name": "2E Phase Drive",
+  "Description": "An entry-level phased-space propulsion system enabling limited inter-sector travel. Consumes phase plasma fuel and must cool down after several jumps.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 2.5,
+  "Cost": 500,
+  "PowerUse": 4,
+  "Class": 2,
+  "Rating": "E",
+  "Integrity": 46,
+  "JumpRange": 3,
+  "FuelUsePerJump": 1.0,
+  "Cooldown": 10
+}

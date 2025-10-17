@@ -1,0 +1,18 @@
+{
+  "Id": "module.core.plating.military",
+  "Name": "Military Grade Composite",
+  "Description": "Heavily reinforced plating designed for combat. Offers strong protection across all damage types at the cost of increased mass.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 4,
+  "Cost": 500,
+  "PowerUse": 0,
+  "Class": 3,
+  "Rating": "C",
+  "Integrity": 80,
+  "AbsoluteResistance": 1.0,
+  "ExplosiveResistance": -0.4,
+  "KineticResistance": -0.2,
+  "ThermalResistance": 0.0,
+  "CausticResistance": 0.0
+}

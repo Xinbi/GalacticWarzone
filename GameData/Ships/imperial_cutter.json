@@ -1,0 +1,38 @@
+{
+  "Id": "ship.imperial_cutter",
+  "Name": "Imperial Cutter",
+  "Manufacturer": "Gutamaya",
+  "Description": "Premier capital-grade luxury warship with vast internals and heavy hardpoints.",
+  "Cost" : 208969451,
+  "Speed": 220,
+  "ShieldStrength": 600,
+  "Integrity": 720,
+  "Cargo": 0.0,
+  "PassengerCapacity": 3,
+  "Fuel": 0.0,
+  "HullMass": 1100.0,
+  "HullHardness": 70,
+
+  "PowerPlantMaxClass": 8,
+  "ThrusterMaxClass": 8,
+  "PhaseDriveMaxClass": 7,
+  "LifeSupportMaxClass": 6,
+  "CapacitorMaxClass": 7,
+  "SensorMaxClass": 6,
+  "FuelTankMaxClass": 8,
+
+  "HardpointSlots": [
+    { "Size": "Medium",  "Count": 4 },
+    { "Size": "Large",   "Count": 2 },
+    { "Size": "Huge",    "Count": 1 },
+    { "Size": "Utility", "Count": 8 }
+  ],
+  "OptionalModuleSlots": [
+    { "Class": 1, "Count": 2 },
+    { "Class": 3, "Count": 1 },
+    { "Class": 4, "Count": 1 },
+    { "Class": 5, "Count": 4 },
+    { "Class": 6, "Count": 3 },
+    { "Class": 8, "Count": 2 }
+  ]
+}

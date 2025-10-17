@@ -1,0 +1,15 @@
+{
+  "Id": "module.core.fueltank.2e",
+  "Name": "2E Fuel Tank",
+  "Description": "Standard phase-plasma reservoir supplying the Phase Drive.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 2.0,
+  "Cost": 400,
+  "PowerUse": 0,
+  "Class": 2,
+  "Rating": "E",
+  "Integrity": 50,
+  "Capacity": 4.0,
+  "MaxRefuelPerTurn": 2.0
+}

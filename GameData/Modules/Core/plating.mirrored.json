@@ -1,0 +1,18 @@
+{
+  "Id": "module.core.plating.mirrored",
+  "Name": "Mirrored Plating",
+  "Description": "Highly reflective armor optimized to resist thermal damage while sacrificing protection against kinetic and explosive impacts.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 4,
+  "Cost": 800,
+  "PowerUse": 0,
+  "Class": 3,
+  "Rating": "B",
+  "Integrity": 70,
+  "AbsoluteResistance": 1.0,
+  "ExplosiveResistance": -0.5,
+  "KineticResistance": -0.75,
+  "ThermalResistance": 0.5,
+  "CausticResistance": 0.0
+}

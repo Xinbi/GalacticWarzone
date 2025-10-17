@@ -5,8 +5,10 @@ using GalacticWarzone;
 using GalacticWarzone.Contracts;
 using GalacticWarzone.Core;
 using GalacticWarzone.Core.Economy;
-using GalacticWarzone.Core.Templates;
+using GalacticWarzone.Core.Services;
 using GalacticWarzone.Server;
+using GalacticWarzone.Server.Commands.Api;
+using GalacticWarzone.Server.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.WebHost.UseUrls("http://localhost:5080");
@@ -17,27 +19,30 @@ builder.Services.AddSwaggerGen(o =>
 });
 
 var app = builder.Build();
+
+// Keep your existing loader unless you decide to remove it later.
 ShipTemplateLoader.LoadAll();
+
 app.UseSwagger();
 app.UseSwaggerUI(c =>
 {
     c.SwaggerEndpoint("/swagger/v1/swagger.json", "Galactic Warzone API v1");
-    //c.RoutePrefix = string.Empty; // uncomment to serve UI at root "/"
+    // c.RoutePrefix = string.Empty;
 });
 
 const string GalaxyFile = "galaxy.json";
 const string PlayersFile = "players.json";
 
-// ---------- App state ----------
+// ---------- App state (same data the lambdas used) ----------
 var galaxy = GalaxyGenerator.LoadOrGenerate(GalaxyFile, 2000);
 
 var sectorsByNum = galaxy.Sectors.ToDictionary(s => s.SectorNumber);
 var players = PlayerStorage.Load(PlayersFile);
 
-var commodityCatalog = new JsonCommodityCatalog(GameDataLocator.CommoditiesFile);
-var portRepository = new JsonPortRepository(GameDataLocator.PortsDirectory);
-var pricingService = new SimplePricingService();
-var tradeService = new TradeService(pricingService, portRepository);
+ICommodityCatalog commodityCatalog = new JsonCommodityCatalog(GameDataLocator.CommoditiesFile);
+IPortRepository portRepository = new JsonPortRepository(GameDataLocator.PortsDirectory);
+IPricingService pricingService = new SimplePricingService();
+ITradeService tradeService = new TradeService(pricingService, portRepository);
 
 var portSummariesBySector = portRepository.All()
     .GroupBy(p => p.SectorId)
@@ -49,181 +54,74 @@ var portSummariesBySector = portRepository.All()
             return new PortSummary(port.Id, port.Name, port.Specialty);
         });
 
-PortSummary? GetPortSummary(int sectorId) =>
-    portSummariesBySector.TryGetValue(sectorId, out var summary) ? summary : null;
+// ---------- DI registration for shared state and services ----------
+builder.Services.AddSingleton(galaxy);
+builder.Services.AddSingleton(sectorsByNum);
+builder.Services.AddSingleton(players);
+builder.Services.AddSingleton(portSummariesBySector);
+builder.Services.AddSingleton<string>(sp => PlayersFile);
 
-// --- Versioned route group for v1 ---
+builder.Services.AddSingleton(commodityCatalog);
+builder.Services.AddSingleton(portRepository);
+builder.Services.AddSingleton(pricingService);
+builder.Services.AddSingleton(tradeService);
+
+// Helper service to build PlayerView / PlayerStatusView exactly like before.
+builder.Services.AddSingleton<PlayerViewBuilder>();
+
+// ---------- Command classes ----------
+builder.Services.AddScoped<GalaxySummaryCommand>();
+builder.Services.AddScoped<GalaxyDotCommand>();
+builder.Services.AddScoped<LoginCommand>();
+builder.Services.AddScoped<GetPlayerCommand>();
+builder.Services.AddScoped<PlayerStatusCommand>();
+builder.Services.AddScoped<ScanSectorCommand>();
+builder.Services.AddScoped<MovePlayerCommand>();
+builder.Services.AddScoped<DockCommand>();
+
+// --- Versioned route group for v1 (paths and parameter names unchanged) ---
 var api = app.MapGroup("/api/v1");
 
-PlayerView ToPlayerView(Player player)
-{
-    var links = sectorsByNum[player.Sector].Links.Values.OrderBy(x => x).ToArray();
-    EnsureShip(player);
-    var summary = ShipMetrics.CreateSummary(player.Ship);
-    var port = GetPortSummary(player.Sector);
-    return new PlayerView(player.Name, player.Sector, links, player.Credits, player.LastSeenUtc, summary, port);
-}
+// ---------- Route mapping (logic now inside command classes) ----------
 
-PlayerStatusView ToPlayerStatusView(Player player)
-{
-    var links = sectorsByNum[player.Sector].Links.Values.OrderBy(x => x).ToArray();
-    EnsureShip(player);
-    var summary = ShipMetrics.CreateSummary(player.Ship);
-    var loadout = ShipMetrics.GetInstalledModuleNames(player.Ship);
-    var port = GetPortSummary(player.Sector);
-    return new PlayerStatusView(player.Name, player.Sector, links, player.Credits, player.LastSeenUtc, loadout, summary, port);
-}
+// GET /api/v1/galaxy
+api.MapGet("/galaxy",
+    (GalaxySummaryCommand cmd) => cmd.Handle());
 
-void EnsureShip(Player player)
-{
-    if (player.Ship is null)
-    {
-        player.Ship = ShipAssembler.CreateHull("Sidewinder Mk I");
-    }
-    else
-    {
-        player.Ship = ShipAssembler.RebuildFromInstalled(player.Ship);
-    }
+// GET /api/v1/galaxy/dot?dims={bool}
+api.MapGet("/galaxy/dot",
+    (GalaxyDotCommand cmd, bool dims) => cmd.Handle(dims));
 
-    ShipMetrics.UpdateDerivedProperties(player.Ship);
-}
+// POST /api/v1/player/login
+api.MapPost("/player/login",
+    (LoginCommand cmd, LoginReq req) => cmd.Handle(req));
 
-// ---------- Minimal API ----------
-app.MapGet("/api/v1/galaxy", () => new { sectors = galaxy.Sectors.Count, seed = galaxy.Seed });
+// GET /api/v1/player/{name}
+api.MapGet("/player/{name}",
+    (GetPlayerCommand cmd, string name) => cmd.Handle(name));
 
-app.MapGet("/api/v1/galaxy/dot", (bool dims) =>
-{
-    var dot = DotExporter.Build(galaxy, includeDimensionalEdges: dims);
-    return Results.Text(dot, "text/vnd.graphviz");
-});
-
-app.MapPost("/api/v1/player/login", (LoginReq req) =>
-{
-    if (string.IsNullOrWhiteSpace(req.Name)) return Results.BadRequest("Name required.");
-    if (!players.TryGetValue(req.Name, out var p))
-    {
-        p = new Player
-        {
-            Name = req.Name.Trim(),
-            Sector = 1,
-            Credits = 1000,
-            LastSeenUtc = DateTime.UtcNow,
-            Ship = ShipAssembler.CreateHull("Sidewinder Mk I")
-        };
-        players[p.Name] = p;
-    }
-    else
-    {
-        p.LastSeenUtc = DateTime.UtcNow;
-        EnsureShip(p);
-    }
-    PlayerStorage.Save(PlayersFile, players);
-    return Results.Ok(ToPlayerView(p));
-});
-
-app.MapGet("/api/v1/player/{name}", (string name) =>
-{
-    if (!players.TryGetValue(name, out var p)) return Results.NotFound();
-    return Results.Ok(ToPlayerView(p));
-});
-
-app.MapPost("/api/v1/player/{name}/move", (string name, MoveReq req) =>
-{
-    if (!players.TryGetValue(name, out var p)) return Results.NotFound();
-    var cur = sectorsByNum[p.Sector];
-    if (!cur.Links.Values.Contains(req.To))
-        return Results.BadRequest(new { error = $"Sector #{req.To} is not linked from #{p.Sector}." });
-    p.Sector = req.To;
-    p.LastSeenUtc = DateTime.UtcNow;
-    PlayerStorage.Save(PlayersFile, players);
-    return Results.Ok(ToPlayerView(p));
-});
-
-app.MapGet("/api/v1/player/{name}/status", (string name) =>
-{
-    if (!players.TryGetValue(name, out var p)) return Results.NotFound();
-    return Results.Ok(ToPlayerStatusView(p));
-});
+// GET /api/v1/player/{name}/status
+api.MapGet("/player/{name}/status",
+    (PlayerStatusCommand cmd, string name) => cmd.Handle(name));
 
 // GET /api/v1/player/{name}/scan
-app.MapGet("/api/v1/player/{name}/scan", (string name) =>
-    {
-        if (!players.TryGetValue(name, out var p)) return Results.NotFound();
+api.MapGet("/player/{name}/scan",
+    (ScanSectorCommand cmd, string name) => cmd.Handle(name))
+   .WithName("Scan");
 
-        var cur = sectorsByNum[p.Sector];
+// POST /api/v1/player/{name}/move
+api.MapPost("/player/{name}/move",
+    (MovePlayerCommand cmd, string name, MoveReq req) => cmd.Handle(name, req));
 
-        // Links as sorted array
-        var links = cur.Links.Values.OrderBy(x => x).ToArray();
-
-        // Who is here (exclude the caller)
-        var here = players.Values
-            .Where(pp => pp.Sector == p.Sector && !pp.Name.Equals(name, StringComparison.OrdinalIgnoreCase))
-            .Select(pp => pp.Name)
-            .OrderBy(n => n)
-            .ToArray();
-
-        // Who is in each adjacent sector
-        var adjacent = new Dictionary<int, string[]>();
-        foreach (var to in links)
-        {
-            var names = players.Values
-                .Where(pp => pp.Sector == to)
-                .Select(pp => pp.Name)
-                .OrderBy(n => n)
-                .ToArray();
-
-            if (names.Length > 0)
-                adjacent[to] = names;
-        }
-
-        var portSummary = GetPortSummary(p.Sector);
-
-        var view = new ScanView(p.Sector, links, here, adjacent, portSummary);
-        return Results.Ok(view);
-    })
-    .WithName("Scan");
-
-app.MapPost("/api/v1/player/{name}/dock", (string name) =>
-{
-    if (!players.TryGetValue(name, out var p)) return Results.NotFound();
-
-    if (GetPortSummary(p.Sector) is not { } summary)
-    {
-        return Results.BadRequest(new { error = "There is no port in this sector." });
-    }
-
-    PortDef port;
-    try
-    {
-        port = portRepository.Get(summary.Id);
-    }
-    catch (Exception ex)
-    {
-        return Results.Problem($"Unable to load port '{summary.Id}': {ex.Message}");
-    }
-
-    var market = tradeService
-        .ListMarket(port, commodityCatalog)
-        .Select(line =>
-        {
-            var commodity = commodityCatalog.Get(line.itemId);
-            return new MarketLineView(commodity.Id, commodity.DisplayName, commodity.Unit, line.price, line.stock);
-        })
-        .ToArray();
-
-    p.LastSeenUtc = DateTime.UtcNow;
-    PlayerStorage.Save(PlayersFile, players);
-
-    var landing = new PortLandingView(summary, market);
-    return Results.Ok(landing);
-});
+// POST /api/v1/player/{name}/dock
+api.MapPost("/player/{name}/dock",
+    (DockCommand cmd, string name) => cmd.Handle(name));
 
 app.Run();
 
 namespace GalacticWarzone.Server
 {
-    // ---------- DTOs ----------
-    record LoginReq(string Name);
-
-    record MoveReq(int To);
+    // ---------- DTOs (unchanged) ----------
+    public record LoginReq(string Name);
+    public record MoveReq(int To);
 }

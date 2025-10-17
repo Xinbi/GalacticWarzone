@@ -1,0 +1,17 @@
+{
+  "Id": "module.core.powerplant.2e",
+  "Name": "2E Power Plant",
+  "Description": "Entry-level reactor providing minimal power output for basic ship systems.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 2.5,
+  "Cost": 0,
+  "PowerUse": 0,
+  "Class": 2,
+  "Rating": "E",
+  "Integrity": 46,
+  "PowerGeneration": 6.4,
+  "Efficiency": 1.0,
+  "HeatEfficiency": 1.2,
+  "FuelConsumption": 1.0
+}

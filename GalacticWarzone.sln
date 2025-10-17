@@ -3,15 +3,20 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.11.35219.272
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GalacticWarzone.Core", ".\GalacticWarzone.Core\GalacticWarzone.Core.csproj", "{4A00CB4C-8BF8-4321-B045-FAA2107EF7D5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GalacticWarzone.Core", "GalacticWarzone.Core\GalacticWarzone.Core.csproj", "{4A00CB4C-8BF8-4321-B045-FAA2107EF7D5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GalacticWarzone.Server", ".\GalacticWarzone.Server\GalacticWarzone.Server.csproj", "{89638421-1E9B-458B-97A6-98FC48221DA4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GalacticWarzone.Server", "GalacticWarzone.Server\GalacticWarzone.Server.csproj", "{89638421-1E9B-458B-97A6-98FC48221DA4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GalacticWarzone.Client", ".\GalacticWarzone.Client\GalacticWarzone.Client.csproj", "{3A612DBD-B97F-48AB-BA18-D1937CF9E474}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GalacticWarzone.Client", "GalacticWarzone.Client\GalacticWarzone.Client.csproj", "{3A612DBD-B97F-48AB-BA18-D1937CF9E474}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GalacticWarzone.Core.Tests", ".\GalacticWarzone.Core.Tests\GalacticWarzone.Core.Tests.csproj", "{E31F5D93-0C83-48B6-9825-6B2A0A959A52}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GalacticWarzone.Core.Tests", "GalacticWarzone.Core.Tests\GalacticWarzone.Core.Tests.csproj", "{E31F5D93-0C83-48B6-9825-6B2A0A959A52}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GalacticWarzone.Contracts", ".\GalacticWarzone.Contracts\GalacticWarzone.Contracts.csproj", "{7F133CB2-4946-4332-A4A6-64770012D3B8}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GalacticWarzone.Contracts", "GalacticWarzone.Contracts\GalacticWarzone.Contracts.csproj", "{7F133CB2-4946-4332-A4A6-64770012D3B8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{EF67A0E3-734C-4361-86A7-F8EE312D4747}"
+	ProjectSection(SolutionItems) = preProject
+		NAMING_CONVENTIONS.md = NAMING_CONVENTIONS.md
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,14 +36,14 @@ Global
 		{3A612DBD-B97F-48AB-BA18-D1937CF9E474}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3A612DBD-B97F-48AB-BA18-D1937CF9E474}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3A612DBD-B97F-48AB-BA18-D1937CF9E474}.Release|Any CPU.Build.0 = Release|Any CPU
-		{7F133CB2-4946-4332-A4A6-64770012D3B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{7F133CB2-4946-4332-A4A6-64770012D3B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{7F133CB2-4946-4332-A4A6-64770012D3B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{7F133CB2-4946-4332-A4A6-64770012D3B8}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E31F5D93-0C83-48B6-9825-6B2A0A959A52}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E31F5D93-0C83-48B6-9825-6B2A0A959A52}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E31F5D93-0C83-48B6-9825-6B2A0A959A52}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E31F5D93-0C83-48B6-9825-6B2A0A959A52}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7F133CB2-4946-4332-A4A6-64770012D3B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F133CB2-4946-4332-A4A6-64770012D3B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F133CB2-4946-4332-A4A6-64770012D3B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F133CB2-4946-4332-A4A6-64770012D3B8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

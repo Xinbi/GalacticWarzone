@@ -55,7 +55,7 @@ public sealed class StatusCommand : IClientCommand
             Console.WriteLine($"  Class: {status.Ship.ClassName}");
             Console.WriteLine($"  Power: {status.Ship.PowerUsed}/{status.Ship.PowerCap}");
             Console.WriteLine($"  Cargo: {status.Ship.CargoUsed}/{status.Ship.CargoCapacity}");
-            Console.WriteLine($"  Slots: {status.Ship.Hardpoints} hardpoints, {status.Ship.Utilities} utilities, {status.Ship.InternalsC1}×C1, {status.Ship.InternalsC2}×C2");
+            Console.WriteLine($"  Slots: {status.Ship.Hardpoints} hardpoints, {status.Ship.Modules} modules");
         }
 
         Console.WriteLine();

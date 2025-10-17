@@ -1,0 +1,15 @@
+{
+  "Id": "module.core.thrusters.2e",
+  "Name": "2E Thrusters",
+  "Description": "Basic thrusters providing standard performance for small ships. Offers limited thrust and durability.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 2.5,
+  "Cost": 0,
+  "PowerUse": 2,
+  "MinMass": 24,
+  "OptimalMass": 48,
+  "MaxMass": 72,
+  "Thrust": 100.0,
+  "Integrity": 46
+}

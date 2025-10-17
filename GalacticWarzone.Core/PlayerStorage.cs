@@ -4,7 +4,8 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using GalacticWarzone.Core.Templates;
+using GalacticWarzone.Core.Ships;
+
 
 namespace GalacticWarzone.Core;
 
@@ -32,10 +33,10 @@ public static class PlayerStorage
             }
 
             player.Ship = BuildShip(player.Ship);
-            player.Cargo ??= new(StringComparer.OrdinalIgnoreCase);
+
         }
 
-        return data.ToDictionary(p => p.Name, StringComparer.OrdinalIgnoreCase);
+        return data.ToDictionary(p => p.PlayerId, StringComparer.OrdinalIgnoreCase);
     }
 
     public static void Save(string path, Dictionary<string, Player> players)
@@ -43,10 +44,9 @@ public static class PlayerStorage
         foreach (var player in players.Values)
         {
             player.Ship = BuildShip(player.Ship);
-            player.Cargo ??= new(StringComparer.OrdinalIgnoreCase);
         }
 
-        var list = players.Values.OrderBy(p => p.Name).ToList();
+        var list = players.Values.OrderBy(p => p.PlayerId).ToList();
         File.WriteAllText(path, JsonSerializer.Serialize(list, SerializerOptions));
     }
 

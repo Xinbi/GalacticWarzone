@@ -1,0 +1,15 @@
+{
+  "Id": "module.core.lifesupport.2e",
+  "Name": "2E Life Support",
+  "Description": "Basic environmental control with limited emergency reserve.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 2,
+  "Cost": 300,
+  "PowerUse": 1,
+  "Class": 2,
+  "Rating": "E",
+  "Integrity": 40,
+  "CrewCapacity": 2,
+  "BufferMinutes": 10
+}

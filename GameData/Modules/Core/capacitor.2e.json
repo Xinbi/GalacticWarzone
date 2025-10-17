@@ -1,0 +1,16 @@
+{
+  "Id": "module.core.capacitor.2e",
+  "Name": "2E Capacitor Bank",
+  "Description": "Basic energy buffer providing short bursts of power for weapons and shields. Recharges slowly from the reactor.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 2,
+  "Cost": 350,
+  "PowerUse": 0,
+  "Class": 2,
+  "Rating": "E",
+  "Integrity": 40,
+  "EnergyPool": 10,
+  "RechargePerTurn": 3,
+  "OverdrawPenalty": 0.1
+}

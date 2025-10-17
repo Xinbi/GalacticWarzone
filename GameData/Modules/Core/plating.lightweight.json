@@ -1,0 +1,18 @@
+{
+  "Id": "module.core.plating.lightweight",
+  "Name": "Lightweight Alloy Plating",
+  "Description": "Provides minimal protection but is extremely light.",
+  "Manufacturer": "Core Dynamics",
+  "Type": "Core",
+  "Mass": 0,
+  "Cost": 0,
+  "PowerUse": 0,
+  "Class": 1,
+  "Rating": "E",
+  "Integrity": 40,
+  "AbsoluteResistance": 0.0,
+  "ExplosiveResistance": -0.4,
+  "KineticResistance": -0.2,
+  "ThermalResistance": 0.0,
+  "CausticResistance": 0.0
+}
